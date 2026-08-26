@@ -5,9 +5,9 @@ from base import (page, crumbs, phero, cta, ARR, EXT, TEL, EMAIL, ADDR, CEO,
 # ---------------------------------------------------------------- 뉴스룸
 POSTS = [
     ("법인 소식", "2026.08.20", "HMK 스토리지 법인 홈페이지를 새로 열었습니다",
-     "사업 소개와 파트너 문의 창구를 한곳으로 정리했습니다. 고객 예약과 이용은 기존과 같이 공유창고 오렌지 사이트에서 진행됩니다."),
-    ("지점", "2026.08.12", "일산 엠시티타워 공유창고 조성에 들어갔습니다",
-     "복합 상가의 공실 구간을 무인 보관 시설로 전환합니다. 주거 세대와 오피스 입주사의 수요를 함께 고려해 유닛을 구성합니다."),
+     "사업 소개와 파트너십 문의 창구를 한곳으로 정리했습니다. 고객 예약과 이용은 기존과 같이 공유창고 오렌지 사이트에서 진행됩니다."),
+    ("자산", "2026.08.12", "일산 엠시티타워 공유창고 조성에 들어갔습니다",
+     "그룹이 확보한 복합 상가를 무인 보관 시설로 조성합니다. 주거 세대와 오피스 입주사의 수요를 함께 고려해 유닛을 구성합니다."),
     ("제도", "2026.07.28", "공유보관시설, 무엇이 달라졌나",
      "2025년 8월 건축법 시행령 개정으로 공유보관시설이 제2종 근린생활시설에 명시됐습니다. 설치 기준과 면적 요건을 정리했습니다."),
     ("시설", "2026.07.15", "유닛 시공 사양을 표준화했습니다",
@@ -36,7 +36,7 @@ NEWS = crumbs([(None, "뉴스룸")]) + phero(
 # ---------------------------------------------------------------- 채용
 JOBS = [
     ("공유창고 사업본부", "시설 조성 매니저", "정규직", "서울 강남",
-     "지점 조성의 처음부터 끝까지를 맡습니다. 현장 실측과 배치 설계 검토, 시공사 관리, 오픈 준비까지 한 사람이 하나의 지점을 책임집니다. 인테리어나 시설 시공 경험이 있으면 좋습니다."),
+     "매입한 자산의 조성을 처음부터 끝까지 맡습니다. 현장 실측과 유닛모듈 배치 설계, 시공사 관리, 오픈 준비까지 한 사람이 하나의 지점을 책임집니다. 인테리어나 시설 시공 경험이 있으면 좋습니다."),
     ("AI 플랫폼 개발연구소", "백엔드 개발자", "정규직", "서울 강남",
      "예약·계약·결제와 출입통제, 관제 데이터를 다루는 서버를 개발합니다. IoT 장비 연동 경험이 있으면 도움이 되지만 필수는 아닙니다."),
     ("AI 플랫폼 개발연구소", "프론트엔드 개발자", "정규직", "서울 강남",
@@ -44,7 +44,7 @@ JOBS = [
     ("공유창고 사업본부", "운영 매니저", "정규직", "서울 강남",
      "지점의 가동률과 알람, 민원 처리 이력을 관리합니다. 무인 시설이라 사람이 직접 하는 일은 판단과 조치입니다."),
     ("제휴·파트너십", "사업개발 담당", "정규직", "서울 강남",
-     "건물주 제안과 파트너 발굴을 담당합니다. 부동산이나 프랜차이즈 사업개발 경험이 있으면 좋습니다."),
+     "제휴 법인과 시공·공급 파트너를 발굴하고 협력 조건을 설계합니다. 부동산이나 프랜차이즈 사업개발 경험이 있으면 좋습니다."),
 ]
 
 CAREERS = crumbs([(None, "채용")]) + phero(
@@ -109,7 +109,7 @@ CAREERS = crumbs([(None, "채용")]) + phero(
 # ---------------------------------------------------------------- 문의
 CONTACT = crumbs([(None, "문의하기")]) + phero(
     "CONTACT", "문의하기",
-    "문의 유형을 골라 주시면 담당 조직으로 바로 전달됩니다. 영업일 기준 2일 이내에 회신드립니다."
+    "문의 유형을 골라 주시면 담당 조직으로 바로 전달됩니다. 영업일 기준 2일 이내에 회신드립니다. 유닛 예약·이용 문의는 오렌지 고객 사이트에서 처리됩니다."
 ) + '''
 <section class="sec">
   <div class="wrap"><div class="contact-grid">
@@ -118,16 +118,14 @@ CONTACT = crumbs([(None, "문의하기")]) + phero(
         <fieldset style="border:0">
           <legend class="skip">문의 유형</legend>
           <div class="form-types">
-            <div class="ftype"><input type="radio" name="type" id="t-landlord" value="landlord" checked>
-              <label for="t-landlord">공간 검토<small>건물주·임대인</small></label></div>
+            <div class="ftype"><input type="radio" name="type" id="t-partner" value="partner" checked>
+              <label for="t-partner">스토리지 파트너십<small>제휴·고객 연결</small></label></div>
             <div class="ftype"><input type="radio" name="type" id="t-vendor" value="vendor">
               <label for="t-vendor">시공·공급<small>협력사 등록</small></label></div>
-            <div class="ftype"><input type="radio" name="type" id="t-partner" value="partner">
-              <label for="t-partner">제휴<small>중개·이사·기관</small></label></div>
             <div class="ftype"><input type="radio" name="type" id="t-doc" value="doc">
               <label for="t-doc">자료 요청<small>소개서·사양서</small></label></div>
             <div class="ftype"><input type="radio" name="type" id="t-etc" value="etc">
-              <label for="t-etc">기타<small>그 외 문의</small></label></div>
+              <label for="t-etc">기타<small>매각 문의 등</small></label></div>
           </div>
         </fieldset>
 
@@ -141,14 +139,7 @@ CONTACT = crumbs([(None, "문의하기")]) + phero(
           <div class="field"><label for="email">이메일 <span class="req">*</span></label>
             <input id="email" name="email" type="email" required autocomplete="email"></div>
 
-          <div class="fgroup on" data-for="landlord">
-            <div class="field"><label for="addr">공간 주소</label>
-              <input id="addr" name="addr" type="text" placeholder="예) 서울 강동구 천호동 000-0 지하 1층"></div>
-            <div class="field"><label for="area">전용면적 · 층</label>
-              <input id="area" name="area" type="text" placeholder="예) 전용 60평 / 지하 1층"></div>
-            <div class="field full"><label for="own">소유 관계 · 희망 조건</label>
-              <input id="own" name="own" type="text" placeholder="예) 본인 소유 / 임대 희망"></div>
-          </div>
+
           <div class="fgroup" data-for="vendor">
             <div class="field"><label for="cat">공급·시공 분야</label>
               <select id="cat" name="cat">
@@ -159,7 +150,7 @@ CONTACT = crumbs([(None, "문의하기")]) + phero(
             <div class="field"><label for="career">주요 실적</label>
               <input id="career" name="career" type="text" placeholder="예) 셀프스토리지 3개 지점 시공"></div>
           </div>
-          <div class="fgroup" data-for="partner">
+          <div class="fgroup on" data-for="partner">
             <div class="field"><label for="ptype">제휴 분야</label>
               <select id="ptype" name="ptype">
                 <option value="">선택해 주세요</option>
@@ -209,9 +200,9 @@ CONTACT = crumbs([(None, "문의하기")]) + phero(
       <div class="aside-box">
         <h3>회신까지 걸리는 시간</h3>
         <dl>
-          <div><dt>공간 검토</dt><dd>1차 서면 검토 결과 <b>영업일 5일 이내</b></dd></div>
-          <div><dt>시공·공급</dt><dd>담당자 확인 후 <b>영업일 3일 이내</b></dd></div>
-          <div><dt>제휴·자료</dt><dd><b>영업일 2일 이내</b></dd></div>
+          <div><dt>파트너십</dt><dd>담당자 확인 후 <b>영업일 3일 이내</b></dd></div>
+          <div><dt>시공·공급</dt><dd>사양서 회신 <b>영업일 3일 이내</b></dd></div>
+          <div><dt>자료·기타</dt><dd><b>영업일 2일 이내</b></dd></div>
         </dl>
       </div>
     </div>
@@ -364,7 +355,7 @@ def build():
         ("careers/index.html",
          page("/careers/", "채용", "HMK 스토리지 채용 정보. 시설 조성, 무인 운영, 플랫폼 개발 분야 모집 직무와 지원 방법.", "", CAREERS)),
         ("contact/index.html",
-         page("/contact/", "문의하기", "공간 검토, 시공·공급 파트너 등록, 제휴 제안, 자료 요청 등 문의 유형별 접수 창구.", "", CONTACT)),
+         page("/contact/", "문의하기", "스토리지 파트너십, 시공·공급 파트너 등록, 자료 요청 등 문의 유형별 접수 창구.", "", CONTACT)),
         ("policy/privacy/index.html",
          page("/policy/privacy/", "개인정보처리방침", "에이치엠케이스토리지 주식회사 개인정보처리방침.", "", PRIVACY)),
         ("policy/terms/index.html",

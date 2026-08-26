@@ -17,8 +17,8 @@ PAGES_FOR_SITEMAP = [
     ("/company/organization/", "0.7"), ("/company/location/", "0.6"),
     ("/business/", "0.9"), ("/business/process/", "0.8"), ("/business/market/", "0.7"),
     ("/orange/", "0.9"), ("/orange/units/", "0.8"), ("/orange/aiot/", "0.8"),
-    ("/network/", "0.8"), ("/partners/landlord/", "0.9"),
-    ("/partners/vendor/", "0.7"), ("/partners/affiliate/", "0.7"),
+    ("/network/", "0.8"), ("/partners/affiliate/", "0.9"),
+    ("/partners/vendor/", "0.7"),
     ("/news/", "0.6"), ("/careers/", "0.6"), ("/contact/", "0.8"),
     ("/policy/privacy/", "0.3"), ("/policy/terms/", "0.3"),
 ]
@@ -69,7 +69,8 @@ def main():
 """)
     write("_redirects", """/index.html            /                       301
 /company/              /company/message/       301
-/partners/             /partners/landlord/     301
+/partners/             /partners/affiliate/    301
+/partners/landlord/    /partners/affiliate/    301
 /about/                /company/message/       301
 /storage/              /orange/                301
 """)

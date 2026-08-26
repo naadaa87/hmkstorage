@@ -30,10 +30,9 @@ NAV = [
         ("/orange/aiot/", "AIoT 운영·관제"),
     ]),
     ("지점 네트워크", "NETWORK", "/network/", []),
-    ("파트너십", "PARTNERSHIP", "/partners/landlord/", [
-        ("/partners/landlord/", "건물주 제안"),
-        ("/partners/vendor/", "시공·공급 파트너"),
+    ("파트너십", "PARTNERSHIP", "/partners/affiliate/", [
         ("/partners/affiliate/", "제휴 법인"),
+        ("/partners/vendor/", "시공·공급 파트너"),
     ]),
 ]
 
@@ -114,7 +113,7 @@ FOOTER = f'''<footer class="footer"><div class="wrap">
   <div class="ftop">
     <div class="fbrand">
       <img src="/assets/logo-white.png" alt="{BRAND}" width="556" height="104">
-      <p>비어 있는 상가와 유휴 지하층을 24시간 무인 보관 시설로 바꾸고 직접 운영하는 법인입니다. 입지 검토부터 설계·시공, 오픈 이후 관제까지 한 조직 안에서 처리합니다.</p>
+      <p>직접 매입한 부동산을 무인 공유창고로 조성하고 운영하는 법인입니다. 유닛모듈 설계와 AIoT 관제를 자체 역량으로 갖추고, 자산이 운영 실적으로 평가받게 만듭니다.</p>
       <a class="grouplink" href="{GROUP_URL}" target="_blank" rel="noopener">HMK 홀딩스그룹 계열사 {EXT}</a>
     </div>
     <div><h4>회사소개</h4><ul>
@@ -129,7 +128,7 @@ FOOTER = f'''<footer class="footer"><div class="wrap">
       <li><a href="/orange/aiot/">AIoT 운영·관제</a></li>
       <li><a href="/network/">지점 네트워크</a></li></ul></div>
     <div><h4>문의</h4><ul>
-      <li><a href="/partners/landlord/">건물주 제안</a></li>
+      <li><a href="/partners/affiliate/">제휴 법인</a></li>
       <li><a href="/partners/vendor/">시공·공급 파트너</a></li>
       <li><a href="/careers/">채용 지원</a></li>
       <li><a href="tel:{TEL}">대표전화 {TEL}</a></li>

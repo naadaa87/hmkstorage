@@ -1,5 +1,6 @@
 /index.html            /                       301
 /company/              /company/message/       301
-/partners/             /partners/landlord/     301
+/partners/             /partners/affiliate/    301
+/partners/landlord/    /partners/affiliate/    301
 /about/                /company/message/       301
 /storage/              /orange/                301

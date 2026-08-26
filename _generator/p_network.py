@@ -4,7 +4,7 @@ from base import page, crumbs, phero, cta, ARR, EXT, ORANGE_URL, GROUP_URL
 # ---------------------------------------------------------------- 지점 네트워크
 NETWORK = crumbs([(None, "지점 네트워크")]) + phero(
     "NETWORK", "지점 네트워크",
-    "전환을 진행 중인 자산과 조성 상태입니다. 지점 상태는 오픈·조성 중·계획으로 나눠 표시합니다."
+    "HMK가 직접 매입해 공유창고로 조성하고 있는 자산입니다. 상태는 오픈·조성 중·계획으로 나눠 표시합니다."
 ) + '''
 <section class="sec">
   <div class="wrap">
@@ -90,106 +90,26 @@ NETWORK = crumbs([(None, "지점 네트워크")]) + phero(
 <section class="sec sec-steel">
   <div class="wrap">
     <div class="sec-head rv">
-      <div><span class="eyebrow">EXPANSION</span><h2>다음 지점을 찾고 있습니다</h2></div>
-      <p class="lead">아래 조건에 해당하는 공간이라면 검토 대상입니다. 정확한 판단은 현장 실측 이후에 말씀드립니다.</p>
+      <div><span class="eyebrow">ACQUISITION CRITERIA</span><h2>다음 자산은<br>이런 기준으로 고릅니다</h2></div>
+      <p class="lead">그룹의 소싱 체계가 걸러낸 물건 중에서, 보관 시설로 조성했을 때 운영이 성립하는 층만 매입합니다.</p>
     </div>
     <div class="grid g4">
-      <div class="card rv"><span class="card-no">조건 01</span><h3 style="font-size:18px">지하 1층 또는 저층</h3><p>층고 2.7m 이상, 하역이 가능한 승강기가 있는 층</p></div>
-      <div class="card rv"><span class="card-no">조건 02</span><h3 style="font-size:18px">전용 50평 이상</h3><p>유닛 배치와 통로 확보가 가능한 최소 면적</p></div>
-      <div class="card rv"><span class="card-no">조건 03</span><h3 style="font-size:18px">주거 배후 확보</h3><p>반경 1km 내 주거 세대가 충분한 생활권</p></div>
-      <div class="card rv"><span class="card-no">조건 04</span><h3 style="font-size:18px">용도 요건 충족</h3><p>공유보관시설 면적 기준을 만족하거나 용도변경이 가능한 건물</p></div>
+      <div class="card rv"><span class="card-no">기준 01</span><h3 style="font-size:18px">지하 1층 또는 저층</h3><p>층고 2.7m 이상, 하역이 가능한 승강기가 있는 층. 유동 인구에 기대지 않는 사업이라 지하층에서 효율이 좋습니다.</p></div>
+      <div class="card rv"><span class="card-no">기준 02</span><h3 style="font-size:18px">전용 50평 이상</h3><p>유닛모듈 배치와 통로 확보가 가능한 최소 면적. 이보다 작으면 임대 단위가 충분히 나오지 않습니다.</p></div>
+      <div class="card rv"><span class="card-no">기준 03</span><h3 style="font-size:18px">주거 배후 확보</h3><p>반경 1km 내 주거 세대 수와 1인 가구 비중. 수납이 부족한 주거 형태가 밀집한 생활권을 우선합니다.</p></div>
+      <div class="card rv"><span class="card-no">기준 04</span><h3 style="font-size:18px">용도 요건 충족</h3><p>공유보관시설 면적 기준을 만족하거나 용도변경이 가능한 건물. 기준을 넘는 물건은 매입 후보에서 제외합니다.</p></div>
     </div>
+    <div class="note-plain rv" style="margin-top:24px">매입 검토는 그룹의 부동산 매입·투자본부가 담당합니다. 자산 매각을 검토 중이시라면 <a href="/contact/?type=etc" style="color:var(--orange-deep);font-weight:700">문의 양식</a>으로 연락 주시면 담당 조직으로 연결해 드립니다.</div>
   </div>
 </section>
-''' + cta("보유하신 공간을 검토해 드립니다",
-          "건축물대장과 평면도, 층 현황 사진이 있으면 1차 검토가 가능합니다. 검토 비용은 받지 않습니다.",
-          ("/contact/?type=landlord", "공간 정보 보내기"), ("/partners/landlord/", "제안 절차 보기"))
-
-# ---------------------------------------------------------------- 건물주 제안
-LANDLORD = crumbs([("/partners/landlord/", "파트너십"), (None, "건물주 제안")]) + phero(
-    "PARTNERSHIP / BUILDING OWNERS", "건물주 제안",
-    "공실이 길어진 상가나 지하층을 보관 시설로 전환할 수 있는지 검토해 드립니다. 검토 결과는 있는 그대로 회신드립니다."
-) + '''
-<section class="sec">
-  <div class="wrap">
-    <div class="split top">
-      <div class="prose rv">
-        <h2 style="margin-top:0">수익을 약속드리지 않습니다</h2>
-        <p>보관 시설로 전환한다고 모든 공간이 잘되는 것은 아닙니다. 층고가 낮으면 유닛을 쌓을 수 없고, 하역 동선이 없으면 고객이 짐을 들고 계단을 오르내려야 합니다. 배후 세대가 부족하면 시설을 잘 지어도 채워지지 않습니다.</p>
-        <p>그래서 저희는 검토 단계에서 <strong>가능 여부와 그 근거</strong>를 먼저 말씀드립니다. 맞지 않는 공간이라면 왜 맞지 않는지 정리해 드립니다. 진행 여부는 그 결과를 보고 판단하셔도 됩니다.</p>
-        <h2>어떤 방식으로 진행되나요</h2>
-        <p>공간의 조건과 소유 관계에 따라 협력 방식이 달라집니다. 임대차로 진행하는 경우가 가장 많고, 매각을 원하시면 그룹의 부동산 매입·투자본부가 검토합니다. 어느 쪽이든 첫 단계는 같습니다.</p>
-      </div>
-      <div class="rv">
-        <div class="aside-box">
-          <h3>보내주시면 좋은 자료</h3>
-          <dl>
-            <div><dt>필수</dt><dd><b>건축물대장</b> · 해당 층 <b>평면도</b><br>층·전용면적·용도 확인에 필요합니다</dd></div>
-            <div><dt>권장</dt><dd>층 현황 사진 · 층고 정보<br>승강기 규격과 하역 동선</dd></div>
-            <div><dt>참고</dt><dd>희망하시는 임대 조건 또는 매각 조건</dd></div>
-          </dl>
-          <a class="btn btn-primary btn-sm" style="margin-top:20px" href="/contact/?type=landlord">공간 정보 보내기 ''' + ARR + '''</a>
-        </div>
-        <div class="aside-box">
-          <h3>검토 결과는 언제 오나요</h3>
-          <p style="font-size:15px;color:var(--ink-soft);line-height:1.8">자료를 받은 뒤 영업일 기준 5일 이내에 1차 검토 의견을 회신드립니다. 현장 실측이 필요한 경우 일정을 별도로 협의합니다.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec sec-steel">
-  <div class="wrap">
-    <div class="sec-head rv">
-      <div><span class="eyebrow">PROCEDURE</span><h2>제안부터 계약까지</h2></div>
-      <p class="lead">각 단계에서 무엇을 확인하고 무엇을 알려드리는지 미리 밝혀 둡니다.</p>
-    </div>
-    <div class="flow">
-      <div class="flow-row rv"><div class="flow-no">01</div>
-        <div class="flow-main"><h3>자료 접수</h3><p>문의 양식이나 이메일로 건축물대장과 평면도를 보내주시면 됩니다. 담당자가 접수 확인 연락을 드립니다.</p></div>
-        <div class="flow-side"><b>소요</b>접수 후 1영업일 이내 확인 연락</div></div>
-      <div class="flow-row rv"><div class="flow-no">02</div>
-        <div class="flow-main"><h3>1차 서면 검토</h3><p>용도와 면적 기준, 층 조건, 배후 수요를 자료 기준으로 판단합니다. 이 단계에서 맞지 않는다고 판단되면 그 이유를 정리해 회신드립니다.</p></div>
-        <div class="flow-side"><b>소요</b>영업일 기준 5일 이내 회신</div></div>
-      <div class="flow-row rv"><div class="flow-no">03</div>
-        <div class="flow-main"><h3>현장 실측</h3><p>가능성이 있다고 판단되면 담당자가 방문해 층고와 기둥 간격, 하중, 소방 시설을 직접 확인합니다. 도면과 현황이 다른 경우가 많아 반드시 거치는 단계입니다.</p></div>
-        <div class="flow-side"><b>준비</b>출입 협조 · 관리사무소 연락처</div></div>
-      <div class="flow-row rv"><div class="flow-no">04</div>
-        <div class="flow-main"><h3>배치 계획과 조건 협의</h3><p>실측을 반영한 유닛 배치 계획과 예상 일정을 정리해 드립니다. 임대 조건 또는 매각 조건은 이 단계에서 협의합니다.</p></div>
-        <div class="flow-side"><b>산출물</b>유닛 배치 계획 · 공사 일정 · 조건 제안서</div></div>
-      <div class="flow-row rv"><div class="flow-no">05</div>
-        <div class="flow-main"><h3>계약과 착공</h3><p>조건이 정리되면 계약을 체결하고 인허가 절차와 시공에 들어갑니다. 공사 중 반입 동선과 소음 관련 사항은 사전에 협의합니다.</p></div>
-        <div class="flow-side"><b>이후</b>오픈 이후 운영·관제는 HMK 스토리지가 담당</div></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head rv"><div><span class="eyebrow">FAQ</span><h2>자주 받는 질문</h2></div></div>
-    <div class="spec">
-      <div class="spec-row rv"><div class="spec-key"><span class="no">Q1</span><span class="t">공사 기간에 다른 임차인에게 피해가 가지 않나요</span></div>
-        <div class="spec-val"><p>유닛 시공은 대부분 조립 방식이라 대규모 타공이나 구조 변경이 적습니다. 소음이 발생하는 작업은 관리사무소와 시간대를 협의해 진행합니다.</p></div></div>
-      <div class="spec-row rv"><div class="spec-key"><span class="no">Q2</span><span class="t">용도변경이 꼭 필요한가요</span></div>
-        <div class="spec-val"><p>현재 용도와 면적에 따라 다릅니다. 같은 건축물에서 공유보관시설로 쓰는 바닥면적 합계가 1,000㎡ 미만이면 제2종 근린생활시설에 해당합니다. 검토 단계에서 필요 여부와 예상 소요 기간을 함께 안내드립니다.</p></div></div>
-      <div class="spec-row rv"><div class="spec-key"><span class="no">Q3</span><span class="t">계약 기간은 보통 어떻게 되나요</span></div>
-        <div class="spec-val"><p>시설 투자가 들어가는 사업이라 단기 계약은 어렵습니다. 구체적인 기간과 조건은 공간 조건에 따라 협의합니다.</p></div></div>
-      <div class="spec-row rv"><div class="spec-key"><span class="no">Q4</span><span class="t">건물을 매각하고 싶은 경우에도 검토가 되나요</span></div>
-        <div class="spec-val"><p>가능합니다. 그룹의 부동산 매입·투자본부가 검토합니다. 권리관계가 복잡한 물건도 검토 대상에 포함됩니다.</p></div></div>
-      <div class="spec-row rv"><div class="spec-key"><span class="no">Q5</span><span class="t">지식산업센터도 가능한가요</span></div>
-        <div class="spec-val"><p>입주 업종이 법으로 제한되어 있어 어려운 경우가 많습니다. 개별 조례와 관리 규약을 확인한 뒤 판단하므로, 우선 자료를 보내주시면 검토해 드립니다.</p></div></div>
-    </div>
-  </div>
-</section>
-''' + cta("자료를 보내주시면 검토해 드립니다",
-          "건축물대장과 평면도만 있으면 시작할 수 있습니다. 검토 비용은 받지 않으며, 결과를 보고 판단하셔도 됩니다.",
-          ("/contact/?type=landlord", "공간 정보 보내기"), ("/business/process/", "조성 프로세스 보기"))
+''' + cta("고객을 연결해 주실 파트너를 찾습니다",
+          "조성이 끝난 지점에 고객을 연결해 주실 제휴 법인, 다음 지점을 함께 지을 시공·공급 파트너 모두 환영합니다.",
+          ("/partners/affiliate/", "스토리지 파트너십"), ("/partners/vendor/", "시공·공급 파트너"))
 
 # ---------------------------------------------------------------- 시공·공급 파트너
-VENDOR = crumbs([("/partners/landlord/", "파트너십"), (None, "시공·공급 파트너")]) + phero(
+VENDOR = crumbs([("/partners/affiliate/", "파트너십"), (None, "시공·공급 파트너")]) + phero(
     "PARTNERSHIP / VENDORS", "시공·공급 파트너",
-    "유닛 구조물부터 전기·소방·IoT 장비까지, 지점이 늘어날수록 함께 갈 파트너가 필요합니다."
+    "유닛 구조물부터 전기·소방·IoT 장비까지, 저희가 매입한 자산을 함께 지을 파트너를 찾습니다. 지점이 늘어날수록 오래 갈 관계가 필요합니다."
 ) + '''
 <section class="sec">
   <div class="wrap">
@@ -247,15 +167,15 @@ VENDOR = crumbs([("/partners/landlord/", "파트너십"), (None, "시공·공급
           ("/contact/?type=vendor", "파트너 등록 문의"), ("/orange/units/", "시공 사양 보기"))
 
 # ---------------------------------------------------------------- 제휴 법인
-AFFILIATE = crumbs([("/partners/landlord/", "파트너십"), (None, "제휴 법인")]) + phero(
-    "PARTNERSHIP / AFFILIATES", "제휴 법인",
-    "고객이 짐을 맡기기까지의 과정에는 여러 회사가 관여합니다. 그 접점을 함께 만들 파트너를 찾습니다."
+AFFILIATE = crumbs([("/partners/affiliate/", "파트너십"), (None, "제휴 법인")]) + phero(
+    "PARTNERSHIP / AFFILIATES", "스토리지 파트너십",
+    "HMK가 직접 조성하고 운영하는 공유창고에 고객을 연결해 주실 파트너를 찾습니다. 시설은 저희가 만들고, 접점은 함께 넓힙니다."
 ) + '''
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">PARTNER TYPES</span><h2>이런 분들과 함께합니다</h2></div>
-      <p class="lead">보관 수요는 대개 다른 일과 함께 발생합니다. 이사할 때, 집을 옮길 때, 사업장을 정리할 때입니다.</p>
+      <p class="lead">보관 수요는 대개 다른 일과 함께 생깁니다. 이사할 때, 집을 옮길 때, 사업장을 정리할 때입니다. 그 순간 고객을 만나고 계신 분들과 손잡습니다.</p>
     </div>
     <div class="grid g3">
       <div class="card rv"><div class="card-ic"><svg viewBox="0 0 24 24"><path d="M4 18V8.5L12 4l8 4.5V18"/><path d="M4 18h16M9.5 18v-5h5v5"/></svg></div>
@@ -279,7 +199,7 @@ AFFILIATE = crumbs([("/partners/landlord/", "파트너십"), (None, "제휴 법�
     <div class="split top">
       <div class="prose rv">
         <h2 style="margin-top:0">제휴 조건은 이렇게 정합니다</h2>
-        <p>정해진 표준안을 일방적으로 내밀지 않습니다. 파트너마다 고객을 만나는 방식이 다르기 때문에, 어떤 형태의 협력이 서로에게 남는지를 먼저 이야기합니다.</p>
+        <p>시설과 운영은 저희가 책임집니다. 파트너께 부담을 넘기거나 투자를 권유하지 않습니다. 파트너마다 고객을 만나는 방식이 다르기 때문에, 어떤 형태의 협력이 서로에게 남는지를 먼저 이야기합니다.</p>
         <ul>
           <li>고객 연결 방식 — 추천, 공동 프로모션, 시스템 연동 중 무엇이 맞는지</li>
           <li>혜택 구조 — 고객에게 갈 혜택과 파트너께 갈 조건을 나눠 설계합니다</li>
@@ -314,11 +234,9 @@ AFFILIATE = crumbs([("/partners/landlord/", "파트너십"), (None, "제휴 법�
 def build():
     return [
         ("network/index.html",
-         page("/network/", "지점 네트워크", "HMK 스토리지가 전환을 진행 중인 자산과 조성 상태. 일산·화성·강동 지점 정보와 다음 지점 검토 조건.", "NETWORK", NETWORK)),
-        ("partners/landlord/index.html",
-         page("/partners/landlord/", "건물주 제안", "공실 상가·지하층의 보관시설 전환 검토 절차와 필요 자료, 자주 받는 질문.", "PARTNERSHIP", LANDLORD)),
+         page("/network/", "지점 네트워크", "HMK가 직접 매입해 공유창고로 조성 중인 자산과 상태. 일산·화성·강동 지점 정보와 매입 검토 기준.", "NETWORK", NETWORK)),
         ("partners/vendor/index.html",
          page("/partners/vendor/", "시공·공급 파트너", "유닛 구조물·전기·소방·IoT·공조·사이니지 분야 협력사 등록 안내와 절차.", "PARTNERSHIP", VENDOR)),
         ("partners/affiliate/index.html",
-         page("/partners/affiliate/", "제휴 법인", "중개법인·이사업체·교육기관·기업 등 제휴 파트너 유형과 협력 조건 협의 방식.", "PARTNERSHIP", AFFILIATE)),
+         page("/partners/affiliate/", "스토리지 파트너십", "중개법인·이사업체·교육기관·기업 등 제휴 파트너 유형과 협력 조건 협의 방식.", "PARTNERSHIP", AFFILIATE)),
     ]

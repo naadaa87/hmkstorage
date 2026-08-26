@@ -6,22 +6,22 @@ CB = [("/business/", "사업모델")]
 # ---------------------------------------------------------------- 사업구조
 MODEL = crumbs(CB + [(None, "공유창고 사업구조")]) + phero(
     "BUSINESS / MODEL", "공유창고 사업구조",
-    "쓰이지 않는 층을 확보해 유닛으로 나누고, 사람 없이 돌아가게 만든 뒤 직접 운영합니다. 네 단계가 한 조직 안에서 이어집니다."
+    "부동산을 직접 사서 유닛모듈로 나누고, 사람 없이 돌아가게 만든 뒤 운영합니다. 매입부터 밸류업까지 네 단계가 한 조직 안에서 이어집니다."
 ) + '''
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">WHY IT WORKS</span><h2>같은 면적에서<br>더 많은 칸이 나옵니다</h2></div>
-      <p class="lead">넓은 공간 하나를 한 임차인에게 빌려주면 임대료는 하나입니다. 같은 면적을 100개가 넘는 칸으로 나누면 수요의 폭이 달라집니다.</p>
+      <p class="lead">넓은 면적을 통으로 임대하면 임대 단위는 하나입니다. 같은 면적을 120개가 넘는 칸으로 나누면 수요의 폭 자체가 달라집니다. 이것이 자산가치를 올리는 첫 번째 지렛대입니다.</p>
     </div>
     <div class="split">
       <div class="rv">
         <div class="floors">
-          <div class="floor"><div class="lv">기존</div><div><b>단일 임차 구조</b><span>넓은 면적을 통으로 쓸 임차인을 찾아야 합니다. 지하층과 저층 상가는 그 임차인을 찾기가 점점 어려워지고 있습니다.</span></div></div>
+          <div class="floor"><div class="lv">기존</div><div><b>단일 임차 구조</b><span>넓은 면적을 통으로 쓸 임차인 하나에 임대 수입 전체가 걸립니다. 그 임차인이 나가면 층 전체가 멈춥니다.</span></div></div>
           <div class="floor core"><div class="lv">전환</div><div><b>유닛 분할 구조</b><span>0.25평 큐브부터 대형 룸까지 나눕니다. 한 사람이 통째로 쓸 필요가 없으니 임차인을 찾는 방식 자체가 달라집니다.</span></div></div>
           <div class="floor"><div class="lv">운영</div><div><b>무인 운영</b><span>상주 인력이 없어 인건비가 들지 않습니다. 계약과 결제, 출입이 모두 자동으로 처리됩니다.</span></div></div>
         </div>
-        <div class="note-plain" style="margin-top:20px">전환 효과는 층 조건과 배후 수요에 따라 달라집니다. 개별 물건의 검토 결과는 실측과 상권 분석을 거쳐 따로 말씀드립니다.</div>
+        <div class="note-plain" style="margin-top:20px">조성 효과는 층 조건과 배후 수요에 따라 달라집니다. 매입 전 실측과 상권 분석으로 자산별 유닛 구성을 따로 잡습니다.</div>
       </div>
       <figure class="figure rv">
         <img src="/assets/photo/corridor.jpg" alt="구역별로 나뉜 유닛 통로" loading="lazy" width="1600" height="815">
@@ -38,14 +38,14 @@ MODEL = crumbs(CB + [(None, "공유창고 사업구조")]) + phero(
       <p class="lead">확보, 조성, 운영, 확장. 어느 한 단계라도 밖으로 나가면 판단이 늦어지고 책임이 흐려집니다.</p>
     </div>
     <div class="grid g4">
-      <div class="card rv"><span class="card-no">STAGE 01</span><h3>공간 확보</h3><p>그룹의 소싱 시스템이 걸러낸 후보 중에서 보관 시설에 맞는 층을 고릅니다. 층고와 하역 동선, 배후 세대 수를 함께 봅니다.</p>
-        <ul class="pts"><li>경·공매, 급매, 건물주 직접 제안</li><li>권리관계 정리까지 확인</li></ul></div>
+      <div class="card rv"><span class="card-no">STAGE 01</span><h3>직접 매입</h3><p>그룹의 소싱 체계가 걸러낸 저평가 자산 중에서 보관 시설에 맞는 층을 직접 삽니다. 임차가 아니라 소유이기 때문에 조성과 운영을 저희 판단으로 결정합니다.</p>
+        <ul class="pts"><li>경·공매, 급매 등 저평가 물건 중심</li><li>권리관계 정리까지 확인</li></ul></div>
       <div class="card rv"><span class="card-no">STAGE 02</span><h3>시설 조성</h3><p>실측 도면을 기준으로 유닛을 배치하고 전기·소방·공조를 표준 사양으로 시공합니다. 라운지와 카트 동선도 같이 설계합니다.</p>
         <ul class="pts"><li>철제 구조물 유닛 100% 시공</li><li>전 지점 동일 사양</li></ul></div>
       <div class="card rv"><span class="card-no">STAGE 03</span><h3>무인 운영</h3><p>비대면 계약·결제와 스마트 출입으로 상주 인력 없이 운영합니다. 관제는 24시간 돌아갑니다.</p>
         <ul class="pts"><li>월·연 정기 결제 구조</li><li>이상 알람 즉시 통보</li></ul></div>
-      <div class="card navy rv"><span class="card-no">STAGE 04</span><h3>지점 확장</h3><p>운영 데이터가 쌓이면 다음 지점의 판단이 빨라집니다. 유닛 구성, 가격, 설비 사양을 실적으로 조정합니다.</p>
-        <ul class="pts"><li>가맹 없이 직영으로 확장</li><li>운영 표준 지속 갱신</li></ul></div>
+      <div class="card navy rv"><span class="card-no">STAGE 04</span><h3>자산가치 밸류업</h3><p>운영 실적이 쌓이면 자산은 매입가가 아니라 벌어들이는 수익으로 평가받습니다. 그 결과는 자산을 소유한 저희에게 그대로 남습니다.</p>
+        <ul class="pts"><li>운영 데이터로 다음 매입 판단</li><li>가맹 없이 직영으로 확장</li></ul></div>
     </div>
   </div>
 </section>
@@ -54,18 +54,18 @@ MODEL = crumbs(CB + [(None, "공유창고 사업구조")]) + phero(
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">OUR APPROACH</span><h2>싸게 사는 것보다<br>무엇으로 쓸지가 먼저입니다</h2></div>
-      <p class="lead">가격만 보고 산 부동산은 임차가 채워지지 않으면 그대로 부담이 됩니다. 그래서 임대 상품을 먼저 정하고, 거기에 맞는 공간을 찾습니다.</p>
+      <p class="lead">가격만 보고 산 부동산은 임차가 채워지지 않으면 그대로 부담이 됩니다. 그래서 저희는 임대 상품을 먼저 정하고, 거기에 맞는 물건을 찾아 매입합니다.</p>
     </div>
     <div class="spec">
       <div class="spec-row rv"><div class="spec-key"><span class="no">01</span><span class="t">상품을 먼저 정합니다</span></div>
         <div class="spec-val"><p>무인 공유창고라는 임대 상품의 조건이 먼저 있습니다. 층고 2.7m 이상, 기둥 간격, 하역이 가능한 승강기, 소방 동선. 이 조건을 만족하는 공간만 후보가 됩니다.</p></div></div>
       <div class="spec-row rv"><div class="spec-key"><span class="no">02</span><span class="t">지하와 저층을 봅니다</span></div>
-        <div class="spec-val"><p>보관 시설은 유동 인구에 기대지 않습니다. 창밖 풍경도, 간판 노출도 매출과 큰 관계가 없습니다. 그래서 임대료가 낮은 지하층에서 오히려 효율이 좋습니다.</p></div></div>
+        <div class="spec-val"><p>보관 시설은 유동 인구에 기대지 않습니다. 창밖 풍경도, 간판 노출도 매출과 큰 관계가 없습니다. 그래서 매입 단가가 낮은 지하층에서 오히려 효율이 좋습니다. 같은 돈으로 더 넓은 면적을 확보할 수 있습니다.</p></div></div>
       <div class="spec-row rv"><div class="spec-key"><span class="no">03</span><span class="t">배후 수요를 셉니다</span></div>
         <div class="spec-val">
           <ul><li>반경 1km 내 주거 세대 수와 1인 가구 비중</li><li>오피스텔·도시형 생활주택 등 수납이 부족한 주거 형태</li><li>인근 사업체의 재고·문서 보관 수요</li><li>이사 수요가 반복해서 발생하는 상권인지</li></ul></div></div>
       <div class="spec-row rv"><div class="spec-key"><span class="no">04</span><span class="t">용도를 확인합니다</span></div>
-        <div class="spec-val"><p>공유보관시설로 쓰는 바닥면적 합계가 같은 건축물 안에서 1,000㎡ 미만이면 제2종 근린생활시설로 분류됩니다. 이 기준과 용도변경 필요 여부를 매입 전에 확인합니다.</p></div></div>
+        <div class="spec-val"><p>공유보관시설로 쓰는 바닥면적 합계가 같은 건축물 안에서 1,000㎡ 미만이면 제2종 근린생활시설로 분류됩니다. 이 기준과 용도변경 필요 여부를 매입 전에 확인하고, 기준을 넘는 물건은 후보에서 제외합니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -76,31 +76,31 @@ MODEL = crumbs(CB + [(None, "공유창고 사업구조")]) + phero(
       <div><span class="eyebrow">OPERATING PRINCIPLES</span><h2>운영에서 지키는 것</h2></div>
     </div>
     <div class="grid g3">
-      <div class="card rv"><h3>소유와 운영을 한 법인에</h3><p>부동산을 직접 확보해 전환합니다. 가맹 수수료가 없고, 시설 개선 판단을 남의 동의 없이 바로 내릴 수 있습니다.</p></div>
+      <div class="card rv"><h3>소유와 운영을 한 법인에</h3><p>부동산을 직접 사서 직접 운영합니다. 임대인의 동의를 구할 일이 없으니 시설 개선도, 유닛 재배치도 필요할 때 바로 합니다.</p></div>
       <div class="card rv"><h3>자투리를 남기지 않습니다</h3><p>기둥과 벽 사이의 애매한 공간은 유닛으로 쓰기 어렵습니다. 그런 자리는 라운지나 패킹 테이블로 돌려 놀리지 않습니다.</p></div>
       <div class="card rv"><h3>오래 버티는 자재로</h3><p>철제 구조물로 시공합니다. 초기 비용은 더 들지만 10년, 20년 뒤 유지보수 부담과 리모델링 비용이 줄어듭니다.</p></div>
     </div>
   </div>
 </section>
-''' + cta("전환이 가능한 공간인지 궁금하시다면",
-          "도면과 층 정보를 보내주시면 검토해 회신드립니다. 검토 자체에는 비용이 들지 않습니다.",
-          ("/partners/landlord/", "건물주 제안 절차"), ("/business/process/", "조성 프로세스 보기"))
+''' + cta("사업 자료가 필요하시다면",
+          "법인 소개서와 시설 사양서, 파트너십 제안 자료를 준비해 두었습니다.",
+          ("/contact/?type=doc", "자료 요청하기"), ("/business/process/", "조성 프로세스 보기"))
 
 # ---------------------------------------------------------------- 프로세스
 PROCESS = crumbs(CB + [(None, "조성 프로세스")]) + phero(
     "BUSINESS / PROCESS", "조성 프로세스",
-    "공간 검토부터 오픈까지의 표준 단계입니다. 단계마다 담당 조직과 확인 항목이 정해져 있습니다."
+    "자산 매입 검토부터 오픈까지의 표준 단계입니다. 단계마다 담당 조직과 확인 항목이 정해져 있습니다."
 ) + '''
 <section class="sec">
   <div class="wrap">
     <div class="flow">
       <div class="flow-row rv"><div class="flow-no">STEP 01</div>
-        <div class="flow-main"><h3>입지 검토</h3>
-          <p>제안받은 공간 또는 소싱된 물건의 조건을 확인합니다. 배후 세대 수와 1인 가구 비중, 경쟁 시설 분포를 보고, 이 상권에서 보관 수요가 실제로 발생하는지 판단합니다. 여기서 걸러지는 물건이 가장 많습니다.</p></div>
-        <div class="flow-side"><b>확인 항목</b>배후 세대 수 · 1인 가구 비중 · 접근 동선 · 경쟁 시설 거리 · 임대 조건</div></div>
+        <div class="flow-main"><h3>매입 검토</h3>
+          <p>그룹 소싱 체계가 올린 물건의 조건을 확인합니다. 배후 세대 수와 1인 가구 비중, 경쟁 시설 분포를 보고, 이 상권에서 보관 수요가 실제로 발생하는지 판단합니다. 여기서 걸러지는 물건이 가장 많습니다.</p></div>
+        <div class="flow-side"><b>확인 항목</b>배후 세대 수 · 1인 가구 비중 · 접근 동선 · 경쟁 시설 거리 · 매입 조건과 권리관계</div></div>
       <div class="flow-row rv"><div class="flow-no">STEP 02</div>
         <div class="flow-main"><h3>현장 실측과 도면 검토</h3>
-          <p>층고, 기둥 간격, 바닥 하중, 소방 시설, 승강기 규격을 직접 재고 도면과 대조합니다. 관리사무소에서 받은 도면과 실제 현황이 다른 경우가 흔해서 반드시 현장을 봅니다.</p></div>
+          <p>층고, 기둥 간격, 바닥 하중, 소방 시설, 승강기 규격을 직접 재고 도면과 대조합니다. 등기부와 건축물대장에 나오지 않는 현황 차이가 흔하기 때문에 매입 확정 전에 반드시 현장을 봅니다.</p></div>
         <div class="flow-side"><b>확인 항목</b>층고 · 기둥 간격 · 바닥 하중 · 소방 동선 · 승강기 규격 · 전기 용량</div></div>
       <div class="flow-row rv"><div class="flow-no">STEP 03</div>
         <div class="flow-main"><h3>용도 검토와 인허가</h3>
@@ -120,7 +120,7 @@ PROCESS = crumbs(CB + [(None, "조성 프로세스")]) + phero(
         <div class="flow-side"><b>확인 항목</b>QR 인증 · 결제 연동 · 알람 통보 경로 · 유닛 재고 등록</div></div>
       <div class="flow-row rv"><div class="flow-no">STEP 07</div>
         <div class="flow-main"><h3>오픈과 운영</h3>
-          <p>오픈 이후에는 같은 조직이 관제와 유지보수를 맡습니다. 가동률과 이상 알람, 민원 처리 이력을 지점 단위로 관리하고, 여기서 나온 데이터로 다음 지점의 유닛 구성을 조정합니다.</p></div>
+          <p>오픈 이후에는 같은 조직이 관제와 유지보수를 맡습니다. 가동률과 이상 알람, 민원 처리 이력을 지점 단위로 관리하고, 여기서 나온 운영 실적이 그대로 자산 평가의 근거가 됩니다.</p></div>
         <div class="flow-side"><b>운영 지표</b>유닛 가동률 · 이상 알람 건수 · 조치 소요시간 · 계약 갱신률</div></div>
     </div>
   </div>
@@ -130,24 +130,24 @@ PROCESS = crumbs(CB + [(None, "조성 프로세스")]) + phero(
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">TIMELINE</span><h2>보통 이 정도 걸립니다</h2></div>
-      <p class="lead">공간 조건과 인허가 여부에 따라 달라집니다. 아래는 별도 용도변경이 필요 없는 경우의 기준 일정입니다.</p>
+      <p class="lead">물건 조건과 인허가 여부에 따라 달라집니다. 아래는 별도 용도변경이 필요 없는 경우의 기준 일정입니다.</p>
     </div>
     <div class="tbl-wrap rv"><div class="tbl-scroll"><table class="tbl">
-      <thead><tr><th scope="col">단계</th><th scope="col">기간</th><th scope="col">주 담당</th><th scope="col">건물주께서 준비하실 것</th></tr></thead>
+      <thead><tr><th scope="col">단계</th><th scope="col">기간</th><th scope="col">주 담당</th><th scope="col">확정해야 할 것</th></tr></thead>
       <tbody>
-        <tr><td>입지 검토 · 현장 실측</td><td class="mono">1 – 2주</td><td>부동산 매입·투자본부</td><td>건축물대장 · 평면도 · 층 현황</td></tr>
-        <tr><td>용도 검토 · 협의</td><td class="mono">2 – 4주</td><td>공유창고 사업본부</td><td>관리단·소유 관계 확인 자료</td></tr>
-        <tr><td>배치 설계 · 계약</td><td class="mono">2 – 3주</td><td>공유창고 사업본부</td><td>임대 조건 협의</td></tr>
-        <tr><td>시공</td><td class="mono">4 – 8주</td><td>공유창고 사업본부</td><td>공사 반입 동선 협조</td></tr>
-        <tr><td>시스템 연동 · 시운전</td><td class="mono">1 – 2주</td><td>AI 플랫폼 개발연구소</td><td>통신 회선 인입 협조</td></tr>
+        <tr><td>매입 검토 · 현장 실측</td><td class="mono">1 – 2주</td><td>부동산 매입·투자본부</td><td>권리관계 · 층 현황 · 매입 조건</td></tr>
+        <tr><td>용도 검토 · 협의</td><td class="mono">2 – 4주</td><td>공유창고 사업본부</td><td>관리단 규약 · 용도변경 필요 여부</td></tr>
+        <tr><td>유닛모듈 배치 설계</td><td class="mono">2 – 3주</td><td>공유창고 사업본부</td><td>유닛 구성 · 시공 사양</td></tr>
+        <tr><td>시공</td><td class="mono">4 – 8주</td><td>공유창고 사업본부</td><td>반입 동선 · 공정 일정</td></tr>
+        <tr><td>시스템 연동 · 시운전</td><td class="mono">1 – 2주</td><td>AI 플랫폼 개발연구소</td><td>통신 회선 · 관제 연동 규격</td></tr>
       </tbody>
     </table></div></div>
-    <div class="note-box rv" style="margin-top:20px"><b>용도변경이 필요한 경우</b> 관할 지자체 협의와 신고 절차에 추가 기간이 소요됩니다. 검토 단계에서 예상 일정을 함께 안내드립니다.</div>
+    <div class="note-box rv" style="margin-top:20px"><b>용도변경이 필요한 경우</b> 관할 지자체 협의와 신고 절차에 추가 기간이 듭니다. 매입 검토 단계에서 이 일정까지 계산해 진행 여부를 판단합니다.</div>
   </div>
 </section>
-''' + cta("검토를 시작해 보시겠습니까",
-          "건축물대장과 평면도만 있으면 1차 검토가 가능합니다. 층 현황 사진이 있으면 더 정확해집니다.",
-          ("/contact/?type=landlord", "공간 정보 보내기"), ("/partners/landlord/", "제안 절차 보기"))
+''' + cta("함께 지을 파트너를 찾습니다",
+          "유닛 구조물부터 전기·소방·IoT까지, 다음 지점을 함께 만들 시공·공급 파트너를 모집하고 있습니다.",
+          ("/partners/vendor/", "파트너 등록 안내"), ("/network/", "보유 자산 보기"))
 
 # ---------------------------------------------------------------- 시장과 제도
 MARKET = crumbs(CB + [(None, "시장과 제도")]) + phero(
@@ -216,11 +216,11 @@ MARKET = crumbs(CB + [(None, "시장과 제도")]) + phero(
     <div class="sec-head rv"><div><span class="eyebrow">WHERE WE STAND</span><h2>이 시점에 저희가 하는 일</h2></div></div>
     <div class="spec">
       <div class="spec-row rv"><div class="spec-key"><span class="no">01</span><span class="t">제도 기준에 맞춘 시설을 짓습니다</span></div>
-        <div class="spec-val"><p>면적 기준과 용도 요건을 매입 전에 확인하고, 소방과 전기 사양도 기준에 맞춰 시공합니다. 나중에 문제가 되는 시설은 처음부터 만들지 않는 것이 낫습니다.</p></div></div>
+        <div class="spec-val"><p>면적 기준과 용도 요건을 매입 전에 확인하고, 소방과 전기 사양도 기준에 맞춰 시공합니다. 자산을 저희가 소유하기 때문에, 나중에 문제가 되는 시설은 곧 저희 손해입니다.</p></div></div>
       <div class="spec-row rv"><div class="spec-key"><span class="no">02</span><span class="t">공급이 없는 지역을 먼저 봅니다</span></div>
-        <div class="spec-val"><p>배후 수요는 충분한데 근처에 시설이 없는 상권이 아직 많습니다. 경쟁 시설과의 거리도 입지 검토 항목에 넣고 있습니다.</p></div></div>
+        <div class="spec-val"><p>배후 수요는 충분한데 근처에 시설이 없는 상권이 아직 많습니다. 경쟁 시설과의 거리도 매입 검토 항목에 넣고 있습니다.</p></div></div>
       <div class="spec-row rv"><div class="spec-key"><span class="no">03</span><span class="t">운영 데이터를 쌓습니다</span></div>
-        <div class="spec-val"><p>어떤 크기의 유닛이 먼저 차는지, 어떤 계절에 계약이 몰리는지는 실제로 운영해 봐야 알 수 있습니다. 지점이 늘수록 다음 판단이 정확해집니다.</p></div></div>
+        <div class="spec-val"><p>어떤 크기의 유닛이 먼저 차는지, 어떤 계절에 계약이 몰리는지는 실제로 운영해 봐야 알 수 있습니다. 이 데이터가 다음 매입과 유닛 구성의 근거가 됩니다.</p></div></div>
     </div>
   </div>
 </section>
@@ -232,9 +232,9 @@ MARKET = crumbs(CB + [(None, "시장과 제도")]) + phero(
 def build():
     return [
         ("business/index.html",
-         page("/business/", "공유창고 사업구조", "쓰이지 않는 층을 확보해 유닛으로 나누고 무인으로 운영하는 HMK 스토리지의 공유창고 사업구조.", "BUSINESS", MODEL)),
+         page("/business/", "공유창고 사업구조", "직접 매입한 부동산을 유닛모듈로 나누고 무인으로 운영해 자산가치를 높이는 HMK 스토리지의 사업구조.", "BUSINESS", MODEL)),
         ("business/process/index.html",
-         page("/business/process/", "조성 프로세스", "입지 검토부터 실측·용도 검토·설계·시공·시운전·오픈까지 HMK 스토리지의 표준 조성 단계와 소요 기간.", "BUSINESS", PROCESS)),
+         page("/business/process/", "조성 프로세스", "자산 매입 검토부터 실측·용도 검토·유닛모듈 설계·시공·시운전·오픈까지 표준 단계와 소요 기간.", "BUSINESS", PROCESS)),
         ("business/market/index.html",
          page("/business/market/", "시장과 제도", "2025년 건축법 시행령 개정으로 제도화된 공유보관시설 기준과 국내외 공유창고 시장 비교.", "BUSINESS", MARKET)),
     ]
