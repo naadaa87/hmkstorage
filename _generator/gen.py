@@ -1,0 +1,80 @@
+# -*- coding: utf-8 -*-
+"""HMK 스토리지 홈페이지 정적 빌드 — python3 _generator/gen.py"""
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+sys.path.insert(0, HERE)
+
+import base  # noqa: E402
+import p_home, p_company, p_business, p_orange, p_network, p_misc  # noqa: E402
+
+MODULES = [p_home, p_company, p_business, p_orange, p_network, p_misc]
+
+PAGES_FOR_SITEMAP = [
+    ("/", "1.0"), ("/company/message/", "0.8"), ("/company/vision/", "0.7"),
+    ("/company/organization/", "0.7"), ("/company/location/", "0.6"),
+    ("/business/", "0.9"), ("/business/process/", "0.8"), ("/business/market/", "0.7"),
+    ("/orange/", "0.9"), ("/orange/units/", "0.8"), ("/orange/aiot/", "0.8"),
+    ("/network/", "0.8"), ("/partners/landlord/", "0.9"),
+    ("/partners/vendor/", "0.7"), ("/partners/affiliate/", "0.7"),
+    ("/news/", "0.6"), ("/careers/", "0.6"), ("/contact/", "0.8"),
+    ("/policy/privacy/", "0.3"), ("/policy/terms/", "0.3"),
+]
+
+
+def write(rel, text):
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text)
+    return path
+
+
+def main():
+    count = 0
+    for mod in MODULES:
+        for rel, html in mod.build():
+            write(rel, html)
+            count += 1
+            print("  ✓", rel)
+
+    # sitemap.xml
+    urls = "".join(
+        f"<url><loc>{base.SITE}{p}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>"
+        for p, pr in PAGES_FOR_SITEMAP)
+    write("sitemap.xml",
+          '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
+
+    # robots.txt
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base.SITE}/sitemap.xml\n")
+
+    # Cloudflare Pages 설정
+    write("_headers", """/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), microphone=(), camera=()
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
+""")
+    write("_redirects", """/index.html            /                       301
+/company/              /company/message/       301
+/partners/             /partners/landlord/     301
+/about/                /company/message/       301
+/storage/              /orange/                301
+""")
+    print(f"\n총 {count}개 페이지 + sitemap/robots/_headers/_redirects 생성 완료")
+
+
+if __name__ == "__main__":
+    main()
