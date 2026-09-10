@@ -16,10 +16,10 @@ ORANGE_URL = "https://storage-orange.co.kr"
 # 네이버 서치어드바이저 소유확인 코드 — 등록한 사이트(도메인 형태)마다 코드가 다릅니다.
 # http / https, www 유무는 네이버에서 각각 별개의 사이트로 취급하므로
 # 등록한 항목 수만큼 코드를 리스트에 추가하세요. 여러 개를 넣으면 메타태그도 여러 개 출력됩니다.
+# 코드는 호스트 단위로 발급됩니다(http/https 무관). 아래 2개로 4개 등록 항목이 모두 커버됩니다.
 NAVER_VERIFY = [
-    "ba4db14777c570465066720235f0cf1bb3c835ad",   # http://www.hmkstorage.com
-    # "여기에 http://hmkstorage.com 용 코드",
-    # "여기에 https://hmkstorage.com 용 코드",
+    "07e2df8a5968f0d4f074224f43e2a4e61663a4f2",   # hmkstorage.com        (http · https 공통)
+    "ba4db14777c570465066720235f0cf1bb3c835ad",   # www.hmkstorage.com    (http · https 공통)
 ]
 
 # 구글 서치콘솔 소유확인 코드

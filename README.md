@@ -163,15 +163,32 @@ STEP 04  자산가치 밸류업 운영 실적으로 자산이 재평가됨
 여러 개를 넣으면 메타태그가 여러 줄 출력되며 서로 충돌하지 않습니다.
 
 ```python
+# 코드는 호스트 단위로 발급됩니다(http/https 무관).
+# 아래 2개로 네이버에 등록된 4개 항목이 모두 커버됩니다.
 NAVER_VERIFY = [
-    "ba4db14777c570465066720235f0cf1bb3c835ad",   # http://www.hmkstorage.com (적용 완료)
-    # "…",                                        # http://hmkstorage.com 용 코드
-    # "…",                                        # https://hmkstorage.com 용 코드
+    "07e2df8a5968f0d4f074224f43e2a4e61663a4f2",   # hmkstorage.com
+    "ba4db14777c570465066720235f0cf1bb3c835ad",   # www.hmkstorage.com
 ]
 GOOGLE_VERIFY = []
 ```
 
 수정 후 `python3 _generator/gen.py` 를 실행하면 21개 페이지 전체에 반영됩니다.
+
+**네이버 등록 항목 4개와 코드의 관계**
+
+| 서치어드바이저 등록 항목 | 사용 코드 |
+|---|---|
+| `http://hmkstorage.com` | `07e2df8a…` |
+| `https://hmkstorage.com` | `07e2df8a…` |
+| `http://www.hmkstorage.com` | `ba4db147…` |
+| `https://www.hmkstorage.com` | `ba4db147…` |
+
+프로토콜(http/https)이 달라도 **호스트가 같으면 코드가 같습니다.**
+따라서 메타태그 2개면 4개 항목 모두 소유확인이 통과합니다.
+
+**대표 사이트는 `https://hmkstorage.com` 하나만 씁니다.**
+사이트맵 제출과 웹페이지 수집 요청은 이 항목에서만 하세요.
+나머지 3개는 소유확인만 해두고 비워 둡니다.
 
 **발급 위치**
 - 네이버 : searchadvisor.naver.com → 웹마스터 도구 → 사이트 등록 →
