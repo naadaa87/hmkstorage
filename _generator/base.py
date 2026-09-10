@@ -12,6 +12,14 @@ EMAIL = "hmkholdings@hmkholdings.com"
 GROUP_URL = "https://hmkholdings.com"
 ORANGE_URL = "https://storage-orange.co.kr"
 
+# 검색엔진 소유확인 코드 — 서치어드바이저/서치콘솔에서 발급받아 채워 넣으세요
+NAVER_VERIFY = ""
+GOOGLE_VERIFY = ""
+
+SITE_DESC = ("상업용부동산을 직접 매입해 무인 공유창고 ‘오렌지’로 조성·운영하는 HMK홀딩스그룹 계열사입니다. "
+             "유닛모듈 설계와 AIoT 무인관제로 셀프스토리지를 만들고 자산가치를 높입니다.")
+KW_BASE = "HMK스토리지,HMK홀딩스그룹,공유창고,공유창고 오렌지,셀프스토리지,무인창고,스마트 스토리지,상업용부동산 밸류업"
+
 NAV = [
     ("회사소개", "COMPANY", "/company/message/", [
         ("/company/message/", "대표 인사말"),
@@ -77,6 +85,7 @@ def _drawer_sections():
         else:
             out.append(f'<div class="dsec"><a class="dsolo" href="{top}">'
                        f'<b>{label}</b><span>{en}</span></a></div>')
+    out.append('<div class="dsec"><a class="dsolo" href="/faq/"><b>자주 묻는 질문</b><span>FAQ</span></a></div>')
     out.append('<div class="dsec"><a class="dsolo" href="/news/"><b>뉴스룸</b><span>NEWS</span></a></div>')
     out.append('<div class="dsec"><a class="dsolo" href="/careers/"><b>채용</b><span>CAREERS</span></a></div>')
     out.append(f'<div class="dsec"><a class="dsolo" href="{ORANGE_URL}" target="_blank" rel="noopener">'
@@ -130,6 +139,7 @@ FOOTER = f'''<footer class="footer"><div class="wrap">
     <div><h4>문의</h4><ul>
       <li><a href="/partners/affiliate/">제휴 법인</a></li>
       <li><a href="/partners/vendor/">시공·공급 파트너</a></li>
+      <li><a href="/faq/">자주 묻는 질문</a></li>
       <li><a href="/careers/">채용 지원</a></li>
       <li><a href="tel:{TEL}">대표전화 {TEL}</a></li>
       <li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
@@ -146,10 +156,86 @@ FOOTER = f'''<footer class="footer"><div class="wrap">
 </div></footer>'''
 
 
-def page(path, title, desc, active, body, extra_head="", body_class="page"):
+def _breadcrumb_ld(path, title):
+    """경로와 NAV 구조에서 빵부스러기 구조화 데이터를 만든다."""
+    items = [("홈", "/")]
+    for label, _en, top, subs in NAV:
+        if path == top and not subs:
+            items.append((label, top))
+            break
+        for u, t in subs:
+            if u == path:
+                items.append((label, top))
+                if u != top:
+                    items.append((t, u))
+                break
+        else:
+            continue
+        break
+    else:
+        if path not in ("/", "/404.html"):
+            items.append((title, path))
+    if len(items) == 1 and path not in ("/", "/404.html"):
+        items.append((title, path))
+    seen, uniq = set(), []
+    for name, url in items:
+        if url in seen:
+            continue
+        seen.add(url)
+        uniq.append((name, url))
+    el = ",".join(
+        '{"@type":"ListItem","position":%d,"name":"%s","item":"%s%s"}' % (i, n, SITE, u)
+        for i, (n, u) in enumerate(uniq, 1))
+    return '{"@type":"BreadcrumbList","@id":"%s%s#breadcrumb","itemListElement":[%s]}' % (SITE, path, el)
+
+
+ORG_LD = ('{"@type":"Organization","@id":"%s/#organization","name":"HMK 스토리지",'
+          '"legalName":"%s","alternateName":["HMK Storage","에이치엠케이스토리지","HMK스토리지"],'
+          '"url":"%s/","logo":{"@type":"ImageObject","url":"%s/assets/logo.png","width":556,"height":104},'
+          '"image":"%s/assets/og.jpg",'
+          '"description":"상업용부동산을 직접 매입해 무인 공유창고 오렌지로 조성하고 운영하는 밸류업 플랫폼. 유닛모듈 설계와 AIoT 무인관제를 자체 역량으로 갖추고 있습니다.",'
+          '"parentOrganization":{"@type":"Organization","name":"HMK 홀딩스그룹","url":"%s"},'
+          '"address":{"@type":"PostalAddress","streetAddress":"논현동 203, 3층","addressLocality":"강남구",'
+          '"addressRegion":"서울특별시","addressCountry":"KR"},'
+          '"contactPoint":[{"@type":"ContactPoint","telephone":"+82-%s","contactType":"customer service",'
+          '"email":"%s","availableLanguage":["ko"],"areaServed":"KR"}],'
+          '"taxID":"%s","areaServed":{"@type":"Country","name":"대한민국"},'
+          '"knowsAbout":["공유창고","셀프스토리지","무인 보관 시설","공유보관시설","유닛모듈 설계","AIoT 무인 관제","상업용부동산 밸류업","부동산 자산가치 밸류업"],'
+          '"sameAs":["%s","%s"]}') % (
+    SITE, LEGAL_NAME, SITE, SITE, SITE, GROUP_URL, TEL, EMAIL, BIZNO, GROUP_URL, ORANGE_URL)
+
+WEBSITE_LD = ('{"@type":"WebSite","@id":"%s/#website","url":"%s/","name":"HMK 스토리지",'
+              '"inLanguage":"ko-KR","publisher":{"@id":"%s/#organization"}}') % (SITE, SITE, SITE)
+
+
+def page(path, title, desc, active, body, extra_head="", body_class="page",
+         keywords="", page_type="WebPage", extra_ld=""):
     """정적 페이지 한 장을 만든다."""
-    url = SITE + path
-    full_title = title if title.startswith(BRAND) else f"{title} | {BRAND}"
+    url = SITE + ("" if path == "/" else path)
+    full_title = title if "HMK" in title else f"{title} | HMK 스토리지"
+    seen_kw, kw_list = set(), []
+    for k in ((keywords + "," + KW_BASE) if keywords else KW_BASE).split(","):
+        k = k.strip()
+        if k and k not in seen_kw:
+            seen_kw.add(k)
+            kw_list.append(k)
+    kw = ",".join(kw_list)
+    verify = ""
+    if NAVER_VERIFY:
+        verify += f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">\n'
+    if GOOGLE_VERIFY:
+        verify += f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n'
+
+    graph = [ORG_LD, WEBSITE_LD, _breadcrumb_ld(path, title)]
+    graph.append('{"@type":"%s","@id":"%s#webpage","url":"%s","name":"%s","description":"%s",'
+                 '"isPartOf":{"@id":"%s/#website"},"about":{"@id":"%s/#organization"},'
+                 '"breadcrumb":{"@id":"%s#breadcrumb"},"inLanguage":"ko-KR"}'
+                 % (page_type, url, url, full_title.replace('"', "'"), desc.replace('"', "'"),
+                    SITE, SITE, url))
+    if extra_ld:
+        graph.append(extra_ld)
+    ld = '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[' + ",".join(graph) + ']}</script>'
+
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -158,15 +244,24 @@ def page(path, title, desc, active, body, extra_head="", body_class="page"):
 <script>document.documentElement.classList.add('js')</script>
 <title>{full_title}</title>
 <meta name="description" content="{desc}">
+<meta name="keywords" content="{kw}">
+<meta name="author" content="{LEGAL_NAME}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{BRAND}">
+{verify}<meta property="og:type" content="website">
+<meta property="og:site_name" content="HMK 스토리지">
 <meta property="og:title" content="{full_title}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HMK 스토리지 — 무인 공유창고 오렌지 유닛 구역">
 <meta property="og:locale" content="ko_KR">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{full_title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{SITE}/assets/og.jpg">
 <meta name="theme-color" content="#1C2A4F">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -174,6 +269,7 @@ def page(path, title, desc, active, body, extra_head="", body_class="page"):
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" href="/css/style.css">
+{ld}
 {extra_head}</head>
 <body class="{body_class}">
 <a class="skip" href="#main">본문 바로가기</a>

@@ -232,9 +232,15 @@ MARKET = crumbs(CB + [(None, "시장과 제도")]) + phero(
 def build():
     return [
         ("business/index.html",
-         page("/business/", "공유창고 사업구조", "직접 매입한 부동산을 유닛모듈로 나누고 무인으로 운영해 자산가치를 높이는 HMK 스토리지의 사업구조.", "BUSINESS", MODEL)),
+         page("/business/", "공유창고 사업구조 | HMK스토리지 셀프스토리지 사업모델",
+              "직접 매입 → 유닛모듈 조성 → AIoT 무인운영 → 자산가치 밸류업. 네 단계가 한 조직 안에서 이어지는 HMK스토리지의 셀프스토리지 사업구조.",
+              "BUSINESS", MODEL, keywords="공유창고 사업,셀프스토리지 사업모델,무인창고 사업,공유창고 수익구조,부동산 밸류업")),
         ("business/process/index.html",
-         page("/business/process/", "조성 프로세스", "자산 매입 검토부터 실측·용도 검토·유닛모듈 설계·시공·시운전·오픈까지 표준 단계와 소요 기간.", "BUSINESS", PROCESS)),
+         page("/business/process/", "공유창고 조성 7단계 | HMK스토리지 프로세스",
+              "자산 매입 검토, 현장 실측, 용도 검토, 유닛모듈 설계, 시공, 시스템 연동, 오픈까지 7단계 표준 절차와 단계별 소요 기간을 공개합니다.",
+              "BUSINESS", PROCESS, keywords="공유창고 시공,셀프스토리지 시공 기간,무인창고 만드는 법,공유창고 인허가")),
         ("business/market/index.html",
-         page("/business/market/", "시장과 제도", "2025년 건축법 시행령 개정으로 제도화된 공유보관시설 기준과 국내외 공유창고 시장 비교.", "BUSINESS", MARKET)),
+         page("/business/market/", "공유보관시설 제도·셀프스토리지 시장 | HMK스토리지",
+              "2025년 8월 건축법 시행령 개정으로 제2종 근린생활시설에 명시된 공유보관시설 기준(1,000㎡ 미만)과 한국·미국·일본 셀프스토리지 시장 비교.",
+              "BUSINESS", MARKET, keywords="공유보관시설,건축법 시행령 공유창고,제2종 근린생활시설,셀프스토리지 시장,공유창고 규제")),
     ]

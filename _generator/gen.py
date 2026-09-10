@@ -19,7 +19,7 @@ PAGES_FOR_SITEMAP = [
     ("/orange/", "0.9"), ("/orange/units/", "0.8"), ("/orange/aiot/", "0.8"),
     ("/network/", "0.8"), ("/partners/affiliate/", "0.9"),
     ("/partners/vendor/", "0.7"),
-    ("/news/", "0.6"), ("/careers/", "0.6"), ("/contact/", "0.8"),
+    ("/faq/", "0.8"), ("/news/", "0.6"), ("/careers/", "0.6"), ("/contact/", "0.8"),
     ("/policy/privacy/", "0.3"), ("/policy/terms/", "0.3"),
 ]
 
@@ -41,15 +41,41 @@ def main():
             print("  ✓", rel)
 
     # sitemap.xml
+    import datetime
+    today = datetime.date.today().isoformat()
     urls = "".join(
-        f"<url><loc>{base.SITE}{p}</loc><changefreq>monthly</changefreq><priority>{pr}</priority></url>"
+        f"<url><loc>{base.SITE}{'' if p == '/' else p}</loc><lastmod>{today}</lastmod>"
+        f"<changefreq>monthly</changefreq><priority>{pr}</priority></url>"
         for p, pr in PAGES_FOR_SITEMAP)
     write("sitemap.xml",
           '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
 
     # robots.txt
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {base.SITE}/sitemap.xml\n")
+    write("robots.txt", f"""# HMK 스토리지 — 모든 검색로봇 수집 허용
+User-agent: *
+Allow: /
+
+# 네이버 검색로봇
+User-agent: Yeti
+Allow: /
+
+# 구글
+User-agent: Googlebot
+Allow: /
+User-agent: Googlebot-Image
+Allow: /
+
+# 다음
+User-agent: daum
+Allow: /
+
+# 빙
+User-agent: bingbot
+Allow: /
+
+Sitemap: {base.SITE}/sitemap.xml
+""")
 
     # Cloudflare Pages 설정
     write("_headers", """/*

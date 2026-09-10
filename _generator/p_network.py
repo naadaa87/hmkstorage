@@ -234,9 +234,15 @@ AFFILIATE = crumbs([("/partners/affiliate/", "파트너십"), (None, "제휴 법
 def build():
     return [
         ("network/index.html",
-         page("/network/", "지점 네트워크", "HMK가 직접 매입해 공유창고로 조성 중인 자산과 상태. 일산·화성·강동 지점 정보와 매입 검토 기준.", "NETWORK", NETWORK)),
+         page("/network/", "공유창고 지점 | 일산·화성·강동 - HMK스토리지",
+              "HMK가 직접 매입해 공유창고로 조성 중인 자산 현황. 일산 엠시티타워, 화성 송산시티 L-Tower, 강동 로데오팰리스 지점 정보와 매입 검토 기준.",
+              "NETWORK", NETWORK, keywords="공유창고 지점,일산 공유창고,화성 공유창고,강동 공유창고,셀프스토리지 매장")),
         ("partners/vendor/index.html",
-         page("/partners/vendor/", "시공·공급 파트너", "유닛 구조물·전기·소방·IoT·공조·사이니지 분야 협력사 등록 안내와 절차.", "PARTNERSHIP", VENDOR)),
+         page("/partners/vendor/", "시공·공급 파트너 모집 | HMK스토리지",
+              "유닛 구조물, 전기·조명, 소방 설비, IoT 장비, 공조·환경, 사이니지 분야에서 함께할 협력사를 모집합니다. 등록 절차와 심사 기준 안내.",
+              "PARTNERSHIP", VENDOR, keywords="셀프스토리지 시공,창고 유닛 제작,공유창고 협력사,스토리지 장비 공급")),
         ("partners/affiliate/index.html",
-         page("/partners/affiliate/", "스토리지 파트너십", "중개법인·이사업체·교육기관·기업 등 제휴 파트너 유형과 협력 조건 협의 방식.", "PARTNERSHIP", AFFILIATE)),
+         page("/partners/affiliate/", "스토리지 파트너십·제휴 문의 | HMK스토리지",
+              "중개법인, 이사·운반 업체, 학원, 기업 등 공유창고 오렌지에 고객을 연결해 주실 제휴 파트너를 찾습니다. 협력 조건 협의 방식과 문의 방법 안내.",
+              "PARTNERSHIP", AFFILIATE, keywords="공유창고 제휴,셀프스토리지 파트너,스토리지 파트너십,창고 제휴 문의")),
     ]

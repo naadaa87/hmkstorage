@@ -254,9 +254,15 @@ AIOT = crumbs(CB + [(None, "AIoT 운영·관제")]) + phero(
 def build():
     return [
         ("orange/index.html",
-         page("/orange/", "공유창고 오렌지 브랜드", "HMK 스토리지가 운영하는 무인 보관 시설 브랜드 공유창고 오렌지 소개. 고객 가치와 매장 공간 구성.", "ORANGE", BRANDP)),
+         page("/orange/", "공유창고 오렌지 브랜드 소개 | HMK스토리지",
+              "HMK스토리지가 짓고 운영하는 무인 공유창고 브랜드 ‘오렌지’. 개인·기업·특수보관 서비스와 라운지·사이니지 등 매장 공간 구성을 소개합니다.",
+              "ORANGE", BRANDP, keywords="공유창고 오렌지,오렌지 스토리지,무인 창고 브랜드,짐보관 서비스,개인 창고")),
         ("orange/units/index.html",
-         page("/orange/units/", "유닛과 공간", "900×900×2,000mm 기준 유닛 세 가지 규격과 시공 사양, 구역 사이니지와 길찾기 체계.", "ORANGE", UNITSP)),
+         page("/orange/units/", "공유창고 유닛 크기·시공 사양 | 오렌지",
+              "900×900×2,000mm 기준 세 가지 유닛 규격과 단 구성, 잠금·조명·환경 사양. 짐 양에 맞춰 고르는 창고 크기와 구역 사이니지 안내.",
+              "ORANGE", UNITSP, keywords="공유창고 크기,창고 유닛 사이즈,셀프스토리지 규격,짐보관 창고 크기,창고 시공 사양")),
         ("orange/aiot/index.html",
-         page("/orange/aiot/", "AIoT 운영·관제", "출입통제·환경제어·보안 관제·전용 앱을 하나로 묶은 무인 운영 체계와 관제 기준.", "ORANGE", AIOT)),
+         page("/orange/aiot/", "AIoT 무인 운영·관제 | 공유창고 오렌지",
+              "QR 출입통제, 온·습도 환경제어, CCTV 보안 관제, 전용 앱을 하나로 묶은 24시간 무인 운영 체계와 관제 기준을 설명합니다.",
+              "ORANGE", AIOT, keywords="무인 창고 운영,스마트 스토리지,IoT 출입통제,무인 관제 시스템,공유창고 보안")),
     ]

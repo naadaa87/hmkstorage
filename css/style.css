@@ -247,6 +247,16 @@ html.js .rv.in{opacity:1;transform:none}
 .rail span{font-family:var(--mono);font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:8px;background:#fff;border:1px solid var(--steel-2);color:var(--navy)}
 .rail span.g{color:var(--live);border-color:#CBE4D8;background:var(--live-soft)}
 
+/* ---------- 한눈에 보는 (요약 정의 목록) ---------- */
+.glance{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.gl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 30px;display:flex;flex-direction:column;transition:.25s var(--ease)}
+.gl:hover{border-color:var(--orange);box-shadow:var(--shadow);transform:translateY(-3px)}
+.gl dt{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.03em;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--line);position:relative}
+.gl dt::after{content:"";position:absolute;left:0;bottom:-1px;width:38px;height:2px;background:var(--orange)}
+.gl dd{margin:0;font-size:15.5px;line-height:1.8;color:var(--ink-soft)}
+.gl dd b{color:var(--navy);font-weight:700}
+.gl .link-more{margin-top:16px;align-self:flex-start}
+
 /* ---------- 프로세스 타임라인 ---------- */
 .flow{border-top:2px solid var(--navy)}
 .flow-row{display:grid;grid-template-columns:112px 1fr 300px;gap:28px;padding:28px 2px;border-bottom:1px solid var(--line);align-items:start}
@@ -469,6 +479,7 @@ html.js .rv.in{opacity:1;transform:none}
   .hero-steps li:nth-child(-n+2){border-top:0}
   .hero-steps li:nth-child(even){padding-left:24px;border-left:1px solid rgba(28,42,79,.11)}
   .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .glance{grid-template-columns:1fr}
   .facts{grid-template-columns:repeat(2,1fr)}
   .fact:nth-child(3){border-left:0}
   .fact:nth-child(n+3){border-top:1px solid var(--line)}

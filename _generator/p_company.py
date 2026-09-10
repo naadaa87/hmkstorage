@@ -243,11 +243,19 @@ LOCATION = crumbs(CB + [(None, "오시는 길")]) + phero(
 def build():
     return [
         ("company/message/index.html",
-         page("/company/message/", "대표 인사말", "HMK 스토리지 대표이사 인사말. 공간을 빌려드리는 일이 아니라 짐이 갈 곳을 만드는 일입니다.", "COMPANY", MESSAGE)),
+         page("/company/message/", "대표 인사말 | HMK스토리지 회사소개",
+              "HMK스토리지 대표이사 김성룡 인사말. 부동산을 직접 사서 짓고 운영하는 이유, 무인 공유창고 사업이 지켜야 할 기준을 설명합니다.",
+              "COMPANY", MESSAGE, keywords="HMK스토리지 대표,HMK스토리지 회사소개,김성룡,공유창고 회사")),
         ("company/vision/index.html",
-         page("/company/vision/", "비전과 약속", "HMK 스토리지의 미션과 비전, 고객·파트너·구성원·사회에 드리는 약속과 일하는 기준.", "COMPANY", VISION)),
+         page("/company/vision/", "비전과 약속 | HMK스토리지",
+              "도심 속 창고를 생활 인프라로 만드는 미션과 세 가지 비전, 고객·파트너·구성원·사회에 드리는 약속과 일하는 기준.",
+              "COMPANY", VISION, keywords="HMK스토리지 비전,공유창고 미션,셀프스토리지 기업 가치")),
         ("company/organization/index.html",
-         page("/company/organization/", "조직과 사람", "부동산 확보부터 시설 조성, 무인 운영까지 담당하는 HMK 스토리지의 조직 구성과 인력 소개.", "COMPANY", ORG)),
+         page("/company/organization/", "조직도·임원 소개 | HMK스토리지",
+              "공유창고 사업본부, 부동산 매입·투자본부, AI 플랫폼 개발연구소, 제휴·파트너십으로 이뤄진 조직 구성과 각 본부 책임자 프로필.",
+              "COMPANY", ORG, keywords="HMK스토리지 조직도,HMK스토리지 임원,공유창고 사업본부")),
         ("company/location/index.html",
-         page("/company/location/", "오시는 길", "HMK 스토리지 본사 위치와 연락처, 문의 유형별 접수 창구 안내.", "COMPANY", LOCATION)),
+         page("/company/location/", "오시는 길·회사 정보 | HMK스토리지",
+              "HMK스토리지 본사 위치(서울 강남구 논현동 203, 3층)와 대표전화 1555-5335, 사업자등록번호 등 회사 정보 및 문의 창구 안내.",
+              "COMPANY", LOCATION, keywords="HMK스토리지 위치,HMK스토리지 주소,HMK스토리지 연락처,HMK스토리지 사업자등록번호")),
     ]

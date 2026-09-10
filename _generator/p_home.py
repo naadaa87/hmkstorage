@@ -24,7 +24,7 @@ HOME = '''<main id="main">
     <div>
       <span class="eyebrow">HMK STORAGE</span>
       <h1>공간의 가치를 높이다,<br><span class="accent">Value-Up Storage</span></h1>
-      <p class="lead">AI · IoT 기술과 혁신으로 만들어가는 국내 최대 스마트 스토리지 솔루션. HMK 스토리지는 직접 매입한 부동산을 공유창고 ‘오렌지’로 조성하고 운영해, 그 자산이 스스로 값을 증명하게 만듭니다.</p>
+      <p class="lead">AI · IoT 기술과 혁신으로 만들어가는 국내 최대 스마트 스토리지 솔루션. HMK 스토리지는 직접 매입한 상업용부동산을 무인 공유창고 ‘오렌지’로 조성하고 운영하는 HMK 홀딩스그룹 계열사입니다. 그 자산이 스스로 값을 증명하게 만듭니다.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="/partners/affiliate/">스토리지 파트너십 ''' + ARR + '''</a>
         <a class="btn btn-ghost" href="/business/">사업구조 보기</a>
@@ -50,6 +50,29 @@ HOME = '''<main id="main">
     <div class="fact"><div class="num">24<small>시간</small></div><div class="lb">무인 운영 시간</div><div class="sb">출입통제 · 환경제어 · 영상 관제 통합</div><span class="chip">운영 체계</span></div>
     <div class="fact"><div class="num">1,000<small>㎡ 미만</small></div><div class="lb">제2종 근린생활시설 기준</div><div class="sb">2025년 8월 26일 건축법 시행령 개정으로 공유보관시설이 용도에 명시됐습니다</div><span class="chip">제도 기준</span></div>
   </div></div>
+</section>
+
+<section class="sec sec-soft" style="padding-top:clamp(56px,6vw,84px)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><span class="eyebrow">AT A GLANCE</span><h2>한눈에 보는<br>HMK 스토리지</h2></div>
+      <p class="lead">처음 오셨다면 이 네 가지만 보셔도 됩니다. 더 자세한 내용은 각 항목의 링크에서 이어집니다.</p>
+    </div>
+    <dl class="glance">
+      <div class="gl rv"><dt>어떤 회사인가요</dt>
+        <dd>무인 공유창고(셀프스토리지)를 직접 짓고 운영하는 법인입니다. <b>HMK 홀딩스그룹</b>의 계열사로, 그룹이 확보한 건물의 지하층과 저층부를 보관 시설로 만듭니다.</dd>
+        <a class="link-more" href="/company/message/">회사소개 ''' + ARR + '''</a></div>
+      <div class="gl rv"><dt>무엇을 하나요</dt>
+        <dd><b>상업용부동산</b>을 직접 매입하고, 900mm <b>유닛모듈</b>로 나누고, <b>AIoT 관제</b>로 사람 없이 24시간 운영합니다. 매입부터 운영까지 한 조직 안에서 처리합니다.</dd>
+        <a class="link-more" href="/business/">사업구조 ''' + ARR + '''</a></div>
+      <div class="gl rv"><dt>브랜드 이름은요</dt>
+        <dd>고객이 만나는 이름은 <b>공유창고 오렌지</b>입니다. 0.25평 큐브부터 대형 룸까지 짐 양에 맞춰 고를 수 있고, 예약과 계약은 모바일에서 끝납니다.</dd>
+        <a class="link-more" href="/orange/">브랜드 소개 ''' + ARR + '''</a></div>
+      <div class="gl rv"><dt>왜 이렇게 하나요</dt>
+        <dd>운영 실적이 쌓이면 자산은 산 가격이 아니라 <b>벌어들이는 수익</b>으로 평가받습니다. 소유와 운영이 한 법인 안에 있어 그 결과가 그대로 남습니다.</dd>
+        <a class="link-more" href="/network/">보유 자산 ''' + ARR + '''</a></div>
+    </dl>
+  </div>
 </section>
 
 <section class="sec" style="padding-top:clamp(56px,6vw,84px)">
@@ -114,7 +137,7 @@ HOME = '''<main id="main">
   <div class="wrap">
     <div class="sec-head rv">
       <div><span class="eyebrow">ASSET VALUE-UP</span><h2>직접 매입한 자산의<br>가치를 저희가 올립니다</h2></div>
-      <p class="lead">남의 건물을 채워드리는 사업이 아닙니다. HMK가 확보한 부동산을 공유창고로 조성하고 운영해, 매입 시점의 가격이 아니라 운영 실적으로 평가받는 자산으로 바꿉니다.</p>
+      <p class="lead">남의 건물을 채워드리는 사업이 아닙니다. HMK가 직접 매입한 상업용부동산을 공유창고로 조성하고 운영해, 매입 시점의 가격이 아니라 운영 실적으로 평가받는 자산으로 바꿉니다.</p>
     </div>
     <div class="grid g3">
       <div class="card navy rv"><span class="card-no">CYCLE 01</span><h3>확보</h3><p>그룹의 소싱 체계가 걸러낸 저평가 자산 중에서 보관 시설에 맞는 층을 직접 매입합니다. 층고와 하역 동선, 배후 세대 수를 매입 전에 확인합니다.</p></div>
@@ -228,10 +251,9 @@ HOME = '''<main id="main">
 def build():
     return [
         ("index.html",
-         page("/", "HMK 스토리지 — 공간의 가치를 높이다, Value-Up Storage",
-              "AI·IoT 기술과 혁신으로 만들어가는 스마트 스토리지 솔루션. 직접 매입한 부동산을 공유창고 오렌지로 조성·운영해 자산가치를 높이는 HMK 스토리지.",
+         page("/", "HMK스토리지 | 무인공유창고 부동산 밸류업 플랫폼 · 셀프스토리지",
+              "상업용부동산을 직접 매입해 무인 공유창고 ‘오렌지’로 조성·운영하는 HMK홀딩스그룹 계열사. 유닛모듈 설계와 AIoT 무인관제로 셀프스토리지를 만들고 자산가치를 높입니다.",
               "", HOME,
-              extra_head='''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"HMK 스토리지","legalName":"''' + LEGAL_NAME + '''","alternateName":"HMK Storage","url":"https://hmkstorage.com","logo":"https://hmkstorage.com/assets/logo.png","parentOrganization":{"@type":"Organization","name":"HMK 홀딩스그룹","url":"''' + GROUP_URL + '''"},"address":{"@type":"PostalAddress","streetAddress":"논현동 203, 3층","addressLocality":"강남구","addressRegion":"서울특별시","addressCountry":"KR"},"contactPoint":{"@type":"ContactPoint","telephone":"+82-''' + TEL + '''","contactType":"customer service","availableLanguage":"Korean"},"taxID":"''' + BIZNO + '''"}
-</script>
-'''))]
+              keywords="HMK스토리지,HMK스토리지 회사,무인공유창고,부동산 밸류업,상업용부동산 밸류업,상업용부동산 플랫폼,공유창고 오렌지,무인 공유창고,셀프스토리지 회사,스마트 스토리지,Value-Up Storage",
+              ))]
+

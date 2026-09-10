@@ -1,4 +1,23 @@
+# HMK 스토리지 — 모든 검색로봇 수집 허용
 User-agent: *
+Allow: /
+
+# 네이버 검색로봇
+User-agent: Yeti
+Allow: /
+
+# 구글
+User-agent: Googlebot
+Allow: /
+User-agent: Googlebot-Image
+Allow: /
+
+# 다음
+User-agent: daum
+Allow: /
+
+# 빙
+User-agent: bingbot
 Allow: /
 
 Sitemap: https://hmkstorage.com/sitemap.xml
