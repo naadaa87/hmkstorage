@@ -1,6 +1,32 @@
+# 내부 경로 정리
 /index.html            /                       301
 /company/              /company/message/       301
 /partners/             /partners/affiliate/    301
 /partners/landlord/    /partners/affiliate/    301
+
+# 기존 아임웹 홈페이지에서 넘어오는 주소 (네이버·구글에 색인돼 있던 URL 보존)
+/about                 /company/message/       301
 /about/                /company/message/       301
+/company               /company/message/       301
+/intro                 /company/message/       301
+/ceo                   /company/message/       301
+/greeting              /company/message/       301
+/vision                /company/vision/        301
+/business              /business/              301
+/service               /business/              301
+/storage               /orange/                301
 /storage/              /orange/                301
+/product               /orange/units/          301
+/partner               /partners/affiliate/    301
+/partners              /partners/affiliate/    301
+/support               /contact/               301
+/cs                    /contact/               301
+/inquiry               /contact/               301
+/recruit               /careers/               301
+/career                /careers/               301
+/notice                /news/                  301
+/news                  /news/                  301
+/location              /company/location/      301
+/map                   /company/location/      301
+/privacy               /policy/privacy/        301
+/terms                 /policy/terms/          301

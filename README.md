@@ -156,24 +156,34 @@ STEP 04  자산가치 밸류업 운영 실적으로 자산이 재평가됨
 
 ## 7. 검색 노출(SEO) 설정 — 배포 후 반드시 할 일
 
-### 7-1. 소유확인 코드 입력 (필수)
+### 7-1. 소유확인 코드 입력
 
-`_generator/base.py` 상단의 두 상수에 코드를 넣고 다시 빌드하세요.
-비워 두면 해당 메타태그가 아예 출력되지 않습니다.
+`_generator/base.py` 상단에서 관리합니다. **네이버는 `http`/`https`, `www` 유무를
+각각 별개의 사이트로 취급**하므로, 등록한 항목 수만큼 코드를 리스트에 넣으세요.
+여러 개를 넣으면 메타태그가 여러 줄 출력되며 서로 충돌하지 않습니다.
 
 ```python
-NAVER_VERIFY  = ""   # 네이버 서치어드바이저에서 발급
-GOOGLE_VERIFY = ""   # 구글 서치콘솔에서 발급
+NAVER_VERIFY = [
+    "ba4db14777c570465066720235f0cf1bb3c835ad",   # http://www.hmkstorage.com (적용 완료)
+    # "…",                                        # http://hmkstorage.com 용 코드
+    # "…",                                        # https://hmkstorage.com 용 코드
+]
+GOOGLE_VERIFY = []
 ```
 
-**네이버** — searchadvisor.naver.com → 웹마스터 도구 → 사이트 등록
-(`https://hmkstorage.com`) → 소유확인 → **HTML 태그** 선택 →
-`content="..."` 안의 코드값만 복사해 `NAVER_VERIFY`에 붙여넣기.
+수정 후 `python3 _generator/gen.py` 를 실행하면 21개 페이지 전체에 반영됩니다.
 
-**구글** — search.google.com/search-console → 속성 추가 → URL 접두어 →
-HTML 태그 방식 → `content="..."` 값을 `GOOGLE_VERIFY`에 붙여넣기.
+**발급 위치**
+- 네이버 : searchadvisor.naver.com → 웹마스터 도구 → 사이트 등록 →
+  소유확인 → **HTML 태그** → `content="…"` 안의 값만 복사
+- 구글 : search.google.com/search-console → 속성 추가 → URL 접두어 → HTML 태그
 
 > HTML 태그 방식은 **1년마다 재인증**이 필요합니다. 메타태그를 지우지 마세요.
+
+**HTML 파일 방식을 함께 쓰려면** — 네이버에서 받은 `naver○○○○.html` 파일을
+저장소 **최상위 폴더**에 그대로 넣으면 됩니다. `gen.py`는 이 파일을 건드리지
+않으므로 다시 빌드해도 남아 있습니다. 파일 방식은 재인증 부담이 없어
+장기적으로 더 안전합니다.
 
 ### 7-2. 사이트맵 제출
 
@@ -181,13 +191,31 @@ HTML 태그 방식 → `content="..."` 값을 `GOOGLE_VERIFY`에 붙여넣기.
 네이버는 웹마스터 도구 → 요청 → 사이트맵 제출,
 구글은 서치콘솔 → Sitemaps.
 
-### 7-3. 수집까지 걸리는 시간
+### 7-3. 대표 도메인 통일 (중요)
+
+`http://hmkstorage.com`, `http://www.hmkstorage.com`, `https://hmkstorage.com`,
+`https://www.hmkstorage.com` 은 검색엔진에서 **서로 다른 4개 사이트**입니다.
+하나를 대표로 정하고 나머지는 리디렉션해야 평가가 분산되지 않습니다.
+
+이 사이트의 canonical 태그는 **`https://hmkstorage.com`** (www 없음)으로
+지정돼 있습니다. Cloudflare에서 아래와 같이 맞춰 주세요.
+
+1. Pages → 프로젝트 → Custom domains 에 `hmkstorage.com` 과
+   `www.hmkstorage.com` 을 **둘 다** 추가
+2. Cloudflare 대시보드 → 해당 도메인 → Rules → Redirect Rules 에서
+   `www.hmkstorage.com/*` → `https://hmkstorage.com/$1` (301) 규칙 생성
+3. `http://` 접속은 Cloudflare가 자동으로 `https://` 로 301 처리합니다
+
+`_redirects` 파일은 **경로만** 바꿉니다. 도메인(www) 전환은 위 Redirect Rules로
+처리해야 합니다.
+
+### 7-4. 수집까지 걸리는 시간
 
 - 구글 : 보통 며칠 ~ 2주
 - 네이버 : **약 14~16일**. 등록해도 노출이 보장되지는 않으며 네이버 자체
   품질 기준에 따라 결정됩니다.
 
-### 7-4. 함께 해두면 좋은 것
+### 7-5. 함께 해두면 좋은 것
 
 - **네이버 스마트플레이스** 등록 — 회사명·주소·전화번호로 지도/플레이스 노출
 - **네이버 블로그 또는 포스트** 운영 — 네이버는 자사 콘텐츠 노출 비중이 큽니다.
@@ -196,7 +224,7 @@ HTML 태그 방식 → `content="..."` 값을 `GOOGLE_VERIFY`에 붙여넣기.
 - 그룹 사이트(hmkholdings.com)와 오렌지 사이트(storage-orange.co.kr)에서
   상호 링크 — 세 사이트가 서로를 가리키면 신뢰도가 올라갑니다.
 
-### 7-5. 이미 적용된 것
+### 7-6. 이미 적용된 것
 
 | 항목 | 내용 |
 |---|---|
@@ -205,6 +233,7 @@ HTML 태그 방식 → `content="..."` 값을 `GOOGLE_VERIFY`에 붙여넣기.
 | canonical | 전 페이지 지정, 중복 없음 |
 | robots.txt | `Yeti`(네이버)·`Googlebot`·`daum`·`bingbot` 명시 허용 |
 | sitemap.xml | 21개 URL + lastmod 자동 생성 |
+| _redirects | 기존 아임웹 URL 29개 → 새 경로 301 매핑 |
 | 구조화 데이터 | Organization · WebSite · BreadcrumbList · WebPage (전 페이지) |
 | FAQPage 스키마 | `/faq/` 10문항 |
 | Open Graph | title·description·image(1200×630)·alt·locale |
@@ -212,7 +241,7 @@ HTML 태그 방식 → `content="..."` 값을 `GOOGLE_VERIFY`에 붙여넣기.
 | 이미지 alt | 전체 이미지 100% 작성 |
 | H1 | 페이지당 정확히 1개 |
 
-### 7-6. 페이지별 목표 키워드
+### 7-7. 페이지별 목표 키워드
 
 | 페이지 | 노리는 검색어 |
 |---|---|

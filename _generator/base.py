@@ -13,8 +13,17 @@ GROUP_URL = "https://hmkholdings.com"
 ORANGE_URL = "https://storage-orange.co.kr"
 
 # 검색엔진 소유확인 코드 — 서치어드바이저/서치콘솔에서 발급받아 채워 넣으세요
-NAVER_VERIFY = ""
-GOOGLE_VERIFY = ""
+# 네이버 서치어드바이저 소유확인 코드 — 등록한 사이트(도메인 형태)마다 코드가 다릅니다.
+# http / https, www 유무는 네이버에서 각각 별개의 사이트로 취급하므로
+# 등록한 항목 수만큼 코드를 리스트에 추가하세요. 여러 개를 넣으면 메타태그도 여러 개 출력됩니다.
+NAVER_VERIFY = [
+    "ba4db14777c570465066720235f0cf1bb3c835ad",   # http://www.hmkstorage.com
+    # "여기에 http://hmkstorage.com 용 코드",
+    # "여기에 https://hmkstorage.com 용 코드",
+]
+
+# 구글 서치콘솔 소유확인 코드
+GOOGLE_VERIFY = []
 
 SITE_DESC = ("상업용부동산을 직접 매입해 무인 공유창고 ‘오렌지’로 조성·운영하는 HMK홀딩스그룹 계열사입니다. "
              "유닛모듈 설계와 AIoT 무인관제로 셀프스토리지를 만들고 자산가치를 높입니다.")
@@ -221,10 +230,12 @@ def page(path, title, desc, active, body, extra_head="", body_class="page",
             kw_list.append(k)
     kw = ",".join(kw_list)
     verify = ""
-    if NAVER_VERIFY:
-        verify += f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">\n'
-    if GOOGLE_VERIFY:
-        verify += f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">\n'
+    for code in ([NAVER_VERIFY] if isinstance(NAVER_VERIFY, str) else NAVER_VERIFY):
+        if code:
+            verify += f'<meta name="naver-site-verification" content="{code}">\n'
+    for code in ([GOOGLE_VERIFY] if isinstance(GOOGLE_VERIFY, str) else GOOGLE_VERIFY):
+        if code:
+            verify += f'<meta name="google-site-verification" content="{code}">\n'
 
     graph = [ORG_LD, WEBSITE_LD, _breadcrumb_ld(path, title)]
     graph.append('{"@type":"%s","@id":"%s#webpage","url":"%s","name":"%s","description":"%s",'
