@@ -1,23 +1,21 @@
-# HMK 스토리지 — 모든 검색로봇 수집 허용
+# HMK 스토리지
 User-agent: *
 Allow: /
+Disallow: /_generator/
 
-# 네이버 검색로봇
+# 검색엔진과 AI 검색
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Bingbot
 User-agent: Yeti
-Allow: /
-
-# 구글
+User-agent: Daum
 User-agent: Googlebot
+User-agent: Applebot
 Allow: /
-User-agent: Googlebot-Image
-Allow: /
-
-# 다음
-User-agent: daum
-Allow: /
-
-# 빙
-User-agent: bingbot
-Allow: /
+Disallow: /_generator/
 
 Sitemap: https://hmkstorage.com/sitemap.xml
