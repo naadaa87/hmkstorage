@@ -527,3 +527,31 @@ html.js .rv.in{opacity:1;transform:none}
   .site-top,.drawer,.cta-band,.footer .fpolicy{display:none}
   body.page{padding-top:0}
 }
+
+/* ---------- 공지 띠 · 회원 화면 ---------- */
+.notice-bar{display:block;background:var(--orange-soft);color:var(--navy);border-bottom:1px solid var(--orange-line);text-align:center;font-size:14.5px;font-weight:600;padding:11px 24px}
+a.notice-bar:hover{text-decoration:underline}
+[hidden]{display:none!important}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.acc{max-width:560px;margin:0 auto}
+.acc .form-grid{margin-top:0}
+.acc-links{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;font-size:14.5px;color:var(--ink-soft)}
+.acc-links a,.my-empty a,.consent a{color:var(--orange-deep);font-weight:700}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.my-grid{display:grid;grid-template-columns:1.5fr .9fr;gap:44px;align-items:start}
+.my-grid>*{min-width:0}
+.my-block+.my-block{margin-top:44px}
+.my-block h2{font-size:23px;padding-bottom:14px;border-bottom:2px solid var(--navy)}
+.my-item{padding:20px 2px;border-bottom:1px solid var(--line)}
+.my-item p{margin-top:8px;font-size:15px;color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.my-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.my-row b{color:var(--navy)}
+.my-reply{margin-top:14px;padding:14px 18px;background:var(--steel-3);border-left:3px solid var(--orange);border-radius:0 10px 10px 0}
+.my-reply b{font-size:13px;color:var(--orange-deep)}
+.my-reply p{margin-top:4px;color:var(--ink)}
+.my-empty{padding:24px 2px;color:var(--ink-soft);font-size:15px}
+.aside-box .form-grid{grid-template-columns:1fr;margin-top:0}
+.aside-box summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.aside-box details .form-grid{margin-top:16px}
+@media (max-width:1080px){.my-grid{grid-template-columns:1fr}.uwrap a.u-acc{display:inline-flex;font-size:12px}}
+@media (max-width:480px){.uwrap .u-tag{display:none}.uwrap{justify-content:flex-end}}

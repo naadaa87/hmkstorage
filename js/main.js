@@ -130,32 +130,83 @@
     if (target) { target.checked = true; target.dispatchEvent(new Event('change')); }
   }
 
-  /* 문의 폼 — 접수 채널 안내 */
+  /* 서버 연결 — 방문 집계, 회원 메뉴, 공지, 지점 상태 */
+  var post = function (path, body) {
+    return fetch('/api/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), keepalive: true })
+      .then(function (r) { return r.json(); });
+  };
+  var source = (function () {
+    var v = '';
+    try { v = sessionStorage.getItem('hs_source') || ''; } catch (e) {}
+    if (v) return v;
+    var utm = params.get('utm_source'), host = '';
+    try { host = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var known = [[/naver\./, '네이버'], [/google\./, '구글'], [/daum\.|kakao/, '다음·카카오'], [/bing\./, '빙'], [/instagram/, '인스타그램'], [/facebook/, '페이스북'],
+      [/youtube/, '유튜브'], [/chatgpt|openai|perplexity|claude\.ai|gemini/, 'AI 검색'], [/hmkholdings/, 'HMK 홀딩스그룹'], [/hmkpartner/, 'HMK 파트너'], [/storage-orange/, '공유창고 오렌지']];
+    if (utm) v = utm.slice(0, 40);
+    else if (!host || host === location.hostname) v = '직접 방문';
+    else { var k = known.find(function (x) { return x[0].test(host); }); v = k ? k[1] : host.replace(/^www\./, ''); }
+    try { sessionStorage.setItem('hs_source', v); } catch (e) {}
+    return v;
+  })();
+  var hit = function (kind) { return post('hit', { kind: kind, path: location.pathname, source: source }); };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href');
+    var kind = /storage-orange\.co\.kr/.test(h) ? 'orange' : /^tel:/.test(h) ? 'tel' : /^mailto:/.test(h) ? 'mail' : '';
+    if (kind) hit(kind).catch(function () {});
+  });
+
+  var link = function (href, label) { var a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
+  hit('view').then(function (d) {
+    if (!d.ok) throw 0;
+    document.dispatchEvent(new CustomEvent('hs:state', { detail: d }));
+    var menu = d.member ? [['/account/', '마이페이지']] : [['/account/login/', '로그인']].concat(d.signup ? [['/account/signup/', '회원가입']] : []);
+    if (!d.member && !d.signup) menu = [];
+    var tel = document.querySelector('.uwrap .u-tel'), body = document.querySelector('.dbody');
+    menu.forEach(function (m) {
+      if (tel) { var a = link(m[0], m[1]); a.className = 'u-acc'; tel.parentNode.insertBefore(a, tel); }
+      if (body) { var s = document.createElement('div'); s.className = 'dsec'; var b = link(m[0], ''); b.className = 'dsolo'; b.appendChild(document.createElement('b')).textContent = m[1]; s.appendChild(b); body.appendChild(s); }
+    });
+    if (d.notice) {
+      var n = d.notice.url ? link(d.notice.url, d.notice.text) : document.createElement('p');
+      n.textContent = d.notice.text; n.className = 'notice-bar';
+      document.querySelector('.drawer').insertAdjacentElement('afterend', n);
+    }
+    var ST = { open: ['오픈', 'st-live'], build: ['조성 중', 'st-build'], plan: ['계획', 'st-plan'] };
+    (d.branches || []).forEach(function (x) {
+      document.querySelectorAll('[data-branch="' + x.slug + '"] .st').forEach(function (el) { el.textContent = ST[x.status][0]; el.className = 'st ' + ST[x.status][1]; });
+      var el = document.querySelector('[data-branch="' + x.slug + '"] [data-stage]');
+      if (el && x.stage) el.textContent = x.stage + (x.basis ? ' (' + x.basis.replace('-', '.') + ' 기준)' : '');
+    });
+  }).catch(function () { document.dispatchEvent(new CustomEvent('hs:state', { detail: null })); });
+
+  /* 문의 폼 */
   var form = document.querySelector('form[data-contact]');
   if (form) {
+    var started = false;
+    form.addEventListener('input', function () { if (!started) { started = true; hit('form').catch(function () {}); } });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var msg = form.querySelector('.form-msg');
+      var msg = form.querySelector('.form-msg'), btn = form.querySelector('button[type=submit]');
+      var say = function (t, ok) { msg.textContent = t; msg.className = 'form-msg ' + (ok ? 'ok' : 'err'); };
       var agree = form.querySelector('#agree');
-      if (agree && !agree.checked) {
-        if (msg) { msg.textContent = '개인정보 수집·이용에 동의해 주셔야 접수됩니다.'; msg.className = 'form-msg err'; }
-        agree.focus();
-        return;
-      }
-      var required = form.querySelectorAll('[required]');
-      for (var i = 0; i < required.length; i++) {
-        if (!required[i].value.trim()) {
-          if (msg) { msg.textContent = '필수 항목을 모두 입력해 주세요.'; msg.className = 'form-msg err'; }
-          required[i].focus();
-          return;
-        }
-      }
-      if (msg) {
-        msg.textContent = '접수되었습니다. 영업일 기준 2일 이내에 담당자가 연락드립니다.';
-        msg.className = 'form-msg ok';
-      }
-      form.reset();
-      document.querySelectorAll('.fgroup').forEach(function (g) { g.classList.remove('on'); });
+      if (!agree.checked) { say('개인정보 수집·이용에 동의해 주셔야 접수됩니다.'); agree.focus(); return; }
+      var miss = Array.from(form.querySelectorAll('[required]')).find(function (x) { return !x.value.trim(); });
+      if (miss) { say('필수 항목을 모두 입력해 주세요.'); miss.focus(); return; }
+      var v = { agree: true, source: source, type: form.querySelector('[name=type]:checked').value };
+      ['name', 'company', 'phone', 'email', 'msg', 'website'].forEach(function (k) { v[k] = form.elements[k] ? form.elements[k].value : ''; });
+      form.querySelectorAll('.fgroup.on input,.fgroup.on select').forEach(function (x) { v[x.name] = x.value; });
+      btn.disabled = true; say('보내고 있습니다…', true);
+      post('inquiry', v).then(function (d) {
+        if (!d.ok) { say(d.error === 'NO_DB' || d.error === 'SERVER' ? '지금은 온라인 접수가 어렵습니다. 대표전화 1555-5335 또는 hmkholdings@hmkholdings.com으로 연락해 주세요.' : d.message); return; }
+        say('접수되었습니다' + (d.no ? ' (접수번호 ' + d.no + ')' : '') + '. 담당자가 확인한 뒤 연락드립니다.', true);
+        form.reset();
+        form.querySelector('[name=type]:checked').dispatchEvent(new Event('change'));
+      }).catch(function () { say('전송하지 못했습니다. 대표전화 1555-5335 또는 hmkholdings@hmkholdings.com으로 연락해 주세요.'); })
+        .then(function () { btn.disabled = false; });
     });
   }
 
